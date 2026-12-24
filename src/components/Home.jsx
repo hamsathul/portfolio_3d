@@ -67,7 +67,7 @@ function Background() {
             My first job in aviation safety was working out why aircraft had failed. It taught me to test for failure
             before trusting a system, and to write things down so someone else can run them.
           </p>
-          <img src="/harisfull.jpg" width="601" height="601" alt="Hamsathul Haris in a navy suit, at 42 Abu Dhabi" loading="lazy" />
+          <img src="/avatar.webp" width="800" height="800" alt="3D avatar of Haris typing at a desk" loading="lazy" />
         </div>
         <ol className="route">
           {career.map((c) => (
