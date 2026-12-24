@@ -1,3 +1,4 @@
+import { Figure } from './Figure.jsx';
 import { Hero } from './Hero.jsx';
 import { Shot } from './Shot.jsx';
 import { Register } from './Register.jsx';
@@ -67,7 +68,7 @@ function Background() {
             My first job in aviation safety was working out why aircraft had failed. It taught me to test for failure
             before trusting a system, and to write things down so someone else can run them.
           </p>
-          <img src="/avatar.webp" width="800" height="800" alt="3D avatar of Haris typing at a desk" loading="lazy" />
+          <Figure />
         </div>
         <ol className="route">
           {career.map((c) => (

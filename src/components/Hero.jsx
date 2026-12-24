@@ -1,18 +1,10 @@
-import { Component, lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { KeepPicture, wantsStill } from './KeepPicture.jsx';
 
 const Room = lazy(() => import('./Room.jsx'));
 
-// If WebGL is missing or a model fails to load, keep the still picture.
-class KeepPicture extends Component {
-  state = { failed: false };
-  static getDerivedStateFromError() { return { failed: true }; }
-  render() { return this.state.failed ? null : this.props.children; }
-}
-
 function canRun3D() {
-  const wide = window.matchMedia('(min-width: 900px)').matches;
-  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  return wide && !calm && !navigator.connection?.saveData;
+  return window.matchMedia('(min-width: 900px)').matches && !wantsStill();
 }
 
 export function Hero() {
