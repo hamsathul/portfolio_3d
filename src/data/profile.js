@@ -11,7 +11,7 @@ export const links = {
 // Shown large on the home page, in this order. `proof` is the one fact worth leading with.
 export const featured = [
   { slug: 'pmt', proof: 'Used by 150+ people a day in 4 countries' },
-  { slug: 'autocad-mcp', proof: '188 tools that let an AI assistant draft in AutoCAD' },
+  { slug: 'zeta42-academy', proof: 'Runs the academy, from booking to certificate' },
   { slug: 'tailorsync', proof: 'My own product, used by 50+ tailoring shops' },
   { slug: 'tawasul', proof: 'Winner, AgentEra AI Hackathon 2026' },
   { slug: 'aviation-trainer', proof: 'Take a jet engine apart in the browser' },
