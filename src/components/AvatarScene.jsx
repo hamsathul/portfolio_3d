@@ -32,9 +32,10 @@ function Haris({ clips: files, turn, onReady }) {
   }, [actions, mixer, files]);
   useEffect(() => { mixer.timeScale = paused ? 0 : 1; }, [mixer, paused]);
 
-  // The first frame is drawn before the pose is applied, so wait for the next.
+  // The first frame is drawn before the pose is applied, so wait for the next. Keep reporting after that, because a
+  // quick scroll away and back resets the parent without rebuilding this scene.
   const frames = useRef(0);
-  useFrame(() => { if (++frames.current === 3) onReady(); });
+  useFrame(() => { if (++frames.current >= 3) onReady(); });
   return <primitive object={body} rotation-y={turn} />;
 }
 

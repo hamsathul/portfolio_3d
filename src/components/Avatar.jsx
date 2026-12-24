@@ -16,11 +16,13 @@ export function Avatar({ pose, alt = '' }) {
   // Browsers allow only a few 3D views at once, so each one exists only while it is close to the screen.
   useEffect(() => {
     if (wantsStill()) return;
-    const closeBy = new IntersectionObserver(([e]) => {
-      setNear(e.isIntersecting);
-      if (!e.isIntersecting) setReady(false);
+    // A fast scroll can report several changes at once, oldest first. Only the last one is current.
+    const closeBy = new IntersectionObserver((changes) => {
+      const { isIntersecting } = changes.at(-1);
+      setNear(isIntersecting);
+      if (!isIntersecting) setReady(false);
     }, { rootMargin: '300px 0px' });
-    const onScreen = new IntersectionObserver(([e]) => setVisible(e.isIntersecting));
+    const onScreen = new IntersectionObserver((changes) => setVisible(changes.at(-1).isIntersecting));
     closeBy.observe(box.current);
     onScreen.observe(box.current);
     return () => { closeBy.disconnect(); onScreen.disconnect(); };

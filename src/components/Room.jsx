@@ -59,7 +59,7 @@ export default function Room({ onReady }) {
 
   // Stop drawing once the hero has scrolled away.
   useEffect(() => {
-    const watch = new IntersectionObserver(([e]) => setVisible(e.isIntersecting));
+    const watch = new IntersectionObserver((changes) => setVisible(changes.at(-1).isIntersecting));
     watch.observe(box.current);
     return () => watch.disconnect();
   }, []);
