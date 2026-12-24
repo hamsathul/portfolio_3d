@@ -1,13 +1,14 @@
 import { useEffect, useSyncExternalStore } from 'react';
 
-// One pause switch for every moving avatar, and a count of how many are on screen.
-let state = { paused: false, moving: 0 };
+// One pause switch for everything that moves, how many things are moving, and whether he is at his desk.
+let state = { paused: false, moving: 0, seated: true };
 const listeners = new Set();
 const set = (next) => { state = { ...state, ...next }; listeners.forEach((l) => l()); };
 const subscribe = (l) => { listeners.add(l); return () => listeners.delete(l); };
-const still = { paused: false, moving: 0 };
+const still = state;
 
 export const useMotion = () => useSyncExternalStore(subscribe, () => state, () => still);
+export const setSeated = (seated) => { if (seated !== state.seated) set({ seated }); };
 export const togglePause = () => set({ paused: !state.paused });
 
 export function useMoving(on) {
