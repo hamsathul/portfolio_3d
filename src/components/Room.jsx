@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { useAnimations, useFBX, useGLTF, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
+import { useMotion, useMoving } from '../motion.js';
 
 function Office() {
   const { scene } = useGLTF('/models/scene.gltf');
@@ -22,7 +23,8 @@ function Office() {
   return <primitive object={scene} />;
 }
 
-function Haris({ paused }) {
+function Haris() {
+  const { paused } = useMotion();
   const { scene } = useGLTF('/models/haris_tshirt.glb');
   const { animations } = useFBX('/animations/Typing.fbx');
   const { actions, names, mixer } = useAnimations(animations, scene);
@@ -50,9 +52,10 @@ function Ready({ onReady }) {
   return null;
 }
 
-export default function Room({ paused, onReady }) {
+export default function Room({ onReady }) {
   const box = useRef();
   const [visible, setVisible] = useState(true);
+  useMoving(visible);
 
   // Stop drawing once the hero has scrolled away.
   useEffect(() => {
@@ -68,7 +71,7 @@ export default function Room({ paused, onReady }) {
         <ambientLight intensity={1} />
         <group rotation-y={-Math.PI / 4}>
           <Office />
-          <Haris paused={paused} />
+          <Haris />
         </group>
         <Ready onReady={onReady} />
       </Canvas>

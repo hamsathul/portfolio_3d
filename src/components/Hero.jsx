@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { KeepPicture, wantsStill } from './KeepPicture.jsx';
+import { KeepPicture } from './KeepPicture.jsx';
+import { wantsStill } from '../motion.js';
 
 const Room = lazy(() => import('./Room.jsx'));
 
@@ -10,7 +11,6 @@ function canRun3D() {
 export function Hero() {
   const [run, setRun] = useState(false);
   const [ready, setReady] = useState(false);
-  const [paused, setPaused] = useState(false);
   useEffect(() => setRun(canRun3D()), []);
 
   return (
@@ -33,14 +33,9 @@ export function Hero() {
         {run && (
           <KeepPicture>
             <Suspense fallback={null}>
-              <Room paused={paused} onReady={() => setReady(true)} />
+              <Room onReady={() => setReady(true)} />
             </Suspense>
           </KeepPicture>
-        )}
-        {ready && (
-          <button type="button" className="pause" aria-pressed={paused} onClick={() => setPaused(!paused)}>
-            {paused ? 'Play animation' : 'Pause animation'}
-          </button>
         )}
       </div>
     </section>

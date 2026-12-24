@@ -1,4 +1,4 @@
-import { Figure } from './Figure.jsx';
+import { Avatar } from './Avatar.jsx';
 import { Hero } from './Hero.jsx';
 import { Shot } from './Shot.jsx';
 import { Register } from './Register.jsx';
@@ -18,6 +18,7 @@ function Featured() {
               <a href={`/work/${slug}`}>
                 <Shot shot={p.shots[0]} alt="" sizes={i === 0 ? '(min-width: 800px) 60vw, 100vw' : '(min-width: 800px) 50vw, 100vw'} />
                 <div>
+                  {i === 0 && <Avatar pose="look" />}
                   {p.shots[0].caption.includes('AI-generated') && <p className="made-by-ai">Illustration made with AI</p>}
                   <h3>{p.name}</h3>
                   <p className="proof">{proof}</p>
@@ -36,7 +37,10 @@ function Services() {
   return (
     <section id="services" className="services" aria-labelledby="services-title">
       <div className="wrap">
-        <h2 id="services-title">What you can hire me for</h2>
+        <div className="services-top">
+          <h2 id="services-title">What you can hire me for</h2>
+          <Avatar pose="stand" />
+        </div>
         <dl>
           {services.map((s) => (
             <div key={s.title}>
@@ -68,7 +72,7 @@ function Background() {
             My first job in aviation safety was working out why aircraft had failed. It taught me to test for failure
             before trusting a system, and to write things down so someone else can run them.
           </p>
-          <Figure />
+          <Avatar pose="welcome" alt="3D avatar of Haris" />
         </div>
         <ol className="route">
           {career.map((c) => (
@@ -96,6 +100,7 @@ function Credentials() {
         <h2>Certificates and study</h2>
         <ul>{training.map((t) => <li key={t}>{t}</li>)}</ul>
       </div>
+      <Avatar pose="sit" />
     </section>
   );
 }

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { projects } from '../routes.js';
 import { filterProjects } from '../filter.js';
+import { Avatar } from './Avatar.jsx';
 import { Shot } from './Shot.jsx';
 
 const FIRST = 12;
@@ -40,6 +41,7 @@ export function Register() {
 
       <p className="count" role="status">{filtering ? `${found.size} ${found.size === 1 ? 'project matches' : 'projects match'}` : ''}</p>
 
+      <div className="on-the-list"><Avatar pose="kneel" /></div>
       <ul className="rows">
         {projects.map((p) => {
           const visible = found.has(p) && (!short || shown < FIRST);

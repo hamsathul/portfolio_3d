@@ -1,4 +1,5 @@
 import { projects } from '../routes.js';
+import { Avatar } from './Avatar.jsx';
 import { Shot } from './Shot.jsx';
 
 function Figure({ shot, eager, sizes }) {
@@ -70,6 +71,7 @@ export function Project({ project: p }) {
         </div>
       )}
 
+      <div className="wrap waiting"><Avatar pose="wait" /></div>
       <nav className="wrap next" aria-label="More projects">
         <p>Next project</p>
         <a href={`/work/${next.slug}`}>{next.name}</a>

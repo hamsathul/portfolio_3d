@@ -1,4 +1,5 @@
 import { useForm, ValidationError } from '@formspree/react';
+import { Avatar } from './Avatar.jsx';
 import { links } from '../data/profile.js';
 
 export function Contact() {
@@ -10,6 +11,7 @@ export function Contact() {
           <h2 id="contact-title">Tell me what you need built or taught</h2>
           <p>A few lines is enough: what your team does today, and what you want to be different.</p>
           <p>You can also email <a href={`mailto:${links.email}`}>{links.email}</a> or message me on <a href={links.linkedin}>LinkedIn</a>.</p>
+          <Avatar pose="wave" />
         </div>
         {state.succeeded ? (
           <p className="sent" role="status">Message sent. I'll reply to the email address you gave.</p>
