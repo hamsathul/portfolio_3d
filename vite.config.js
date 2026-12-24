@@ -1,7 +1,8 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 
-// https://vitejs.dev/config/
-export default defineConfig({
+export default defineConfig(({ isPreview }) => ({
   plugins: [react()],
-})
+  // The build has a real file per page. Previewing as 'mpa' serves those instead of falling back to the home page.
+  appType: isPreview ? 'mpa' : 'spa',
+}));

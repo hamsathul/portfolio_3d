@@ -1,66 +1,23 @@
-import { Canvas } from "@react-three/fiber";
-import { Experience } from "./components/Experience";
-import { Loader, Scroll, ScrollControls } from "@react-three/drei";
-import { Interface } from "./components/Interface";
-import { useState, useEffect, Suspense } from "react";
-import { ScrollManager } from "./components/ScrollManager";
-import { Menu } from "./components/Menu";
-import { MotionConfig } from "framer-motion";
-import { Leva } from "leva";
-import { framerMotionConfig } from "../config";
-import { Cursor } from "./components/Cursor";
-import { LoadingScreen } from "./components/LoadingScreen";
+import { Header, Footer } from './components/Chrome.jsx';
+import { Home } from './components/Home.jsx';
+import { Project } from './components/Project.jsx';
+import { resolve } from './routes.js';
 
-function App() {
-
-	const [section, setSection] = useState(0);
-	const [menuOpened, setMenuOpened] = useState(false);
-	const [started, setStarted] = useState(false);
-
-	useEffect(() => {
-		setMenuOpened(false);
-	}, [section])
-
+export default function App({ pathname }) {
+  const route = resolve(pathname);
   return (
-	<>
-	<LoadingScreen started={started} setStarted={setStarted}/>
-	{/* <Loader /> */}
-	<MotionConfig
-	transition={{
-		...framerMotionConfig
-	}}
-	>
-
-    <Canvas shadows camera={{ position: [0, 3, 10], fov: 42 }}>
-      <color attach="background" args={["black"]} />
-	  <ScrollControls pages={7} damping={0.1}>
-	<ScrollManager section={section} onSectionChange={setSection}/>
-	<Scroll>
-		<Suspense fallback={null}>
-		
-   { started &&
-      <Experience 
-	  section={section}
-	  menuOpened={menuOpened}
-	  />}
-		</Suspense>
-
-	</Scroll>
-	  <Scroll html>
-		{ started && 	<Interface setSection={setSection}/>
-		}
-	  </Scroll>
-	  </ScrollControls>
-    </Canvas>
-	<Menu 
-	onSectionChange={setSection} 
-	menuOpened={menuOpened} 
-	setMenuOpened={setMenuOpened}/>
-	<Cursor />
-	</MotionConfig>
-	<Leva hidden/>
-	</>
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <Header home={route.path === '/'} />
+      <main id="main">
+        {route.path === '/' ? <Home /> : route.project ? <Project project={route.project} /> : (
+          <div className="wrap missing">
+            <h1>There's no page here</h1>
+            <p>The address may have changed. <a href="/#work">See all projects</a> or <a href="/">go to the home page</a>.</p>
+          </div>
+        )}
+      </main>
+      <Footer />
+    </>
   );
 }
-
-export default App;

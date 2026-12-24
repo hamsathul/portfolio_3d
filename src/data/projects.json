@@ -1,0 +1,3374 @@
+[
+  {
+    "slug": "ai-recruitment",
+    "name": "AI Recruitment Platform",
+    "line": "AI hiring platform that reads and scores CVs, then runs interviews, offers and onboarding.",
+    "group": "AI platforms",
+    "sector": "Recruitment",
+    "status": "Live",
+    "platforms": "Web",
+    "languages": "English, Arabic (candidate-facing pages)",
+    "about": "An internal hiring system for an engineering consultancy's HR team, department managers and interviewers, built into the company website's admin console. Applications from the careers page, and CVs that HR adds from referrals, agencies or job boards, are read and scored by AI against each job. HR then moves candidates through shortlisting, interview panels with scorecards, offer approval and onboarding. Each person has one record that keeps their applications, CVs and referral source together, with duplicate detection and merging.",
+    "ai": [
+      {
+        "title": "CV reading",
+        "text": "Each CV (PDF or Word) is read into structured fields such as experience, roles, skills, education and nationality."
+      },
+      {
+        "title": "Candidate scoring against the job",
+        "text": "The AI scores each candidate against the job on weighted dimensions (composite score) and as an overall judgement (holistic score)."
+      }
+    ],
+    "features": [
+      "Jobs and screening questions",
+      "Applications",
+      "Candidates and referrals",
+      "Duplicate detection and merge",
+      "Hiring pipeline",
+      "Department managers and shortlist queue",
+      "Interviews and scorecards",
+      "Offers",
+      "Onboarding",
+      "Job reports"
+    ],
+    "stack": [
+      "NestJS 11",
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "LangGraph",
+      "LangChain",
+      "Google Vertex AI (Gemini 3.5 Flash, gemini-embedding-001)",
+      "PostgreSQL 17 + pgvector",
+      "Prisma 6",
+      "BullMQ + Redis"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "ai-recruitment-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Admin dashboard with hiring activity, live counters and the recruitment pipeline (synthetic demo data)"
+      },
+      {
+        "src": "ai-recruitment-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "AI Review: live queue of CVs being read and scored, with filters and composite or holistic ranking"
+      },
+      {
+        "src": "ai-recruitment-3",
+        "w": 1440,
+        "h": 1000,
+        "caption": "Talent Pool with meaning-based semantic search across every candidate's CV"
+      },
+      {
+        "src": "ai-recruitment-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "Hiring pipeline board from shortlist through interview, offer, hire and onboarding"
+      }
+    ]
+  },
+  {
+    "slug": "pmt",
+    "name": "PMT",
+    "line": "One system to run an engineering consultancy: projects, people, time, finance, procurement and vendors.",
+    "group": "Business apps",
+    "sector": "Engineering",
+    "status": "Live",
+    "platforms": "Web, API",
+    "languages": "English",
+    "about": "PMT (Portfolio Management Tool) is the operating system of a multi-office UAE engineering consultancy. Staff plan and staff projects, log time and leave, raise and collect invoices, keep a full general ledger with UAE VAT and corporate tax, and run tenders, while outside suppliers bid through a separate vendor portal. AI reads receipts and accounting documents, researches clients before a bid, finds newly awarded projects in the news and drafts outreach for them, and lets AI assistants query company data through a read-only MCP server.",
+    "ai": [
+      {
+        "title": "AI client due diligence",
+        "text": "Before bidding, staff run a risk check on an existing or prospective client."
+      },
+      {
+        "title": "Award Watch: new-project leads from the news",
+        "text": "Every night it searches regional news for newly awarded projects in the firm's disciplines."
+      }
+    ],
+    "features": [
+      "Project portfolio",
+      "Project control and billing",
+      "Resource planning",
+      "Timesheets, leave and overtime",
+      "HR and payroll",
+      "Proposals and clients",
+      "Proposal communications",
+      "Award lead queue",
+      "Invoicing, expenses and cheques",
+      "Collections and payment timing"
+    ],
+    "stack": [
+      "NestJS 11",
+      "React 18",
+      "Vite 7",
+      "TypeScript",
+      "TypeORM",
+      "PostgreSQL 16",
+      "Redis",
+      "BullMQ",
+      "Socket.IO",
+      "TanStack Query"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "pmt-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Project portfolio: work vs. time progress, budget, cost and profit per project"
+      },
+      {
+        "src": "pmt-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "Resource planning: weekly hours per engineer by department, with leave and holidays marked"
+      },
+      {
+        "src": "pmt-3",
+        "w": 1440,
+        "h": 900,
+        "caption": "Procurement overview: vendors, open tenders and vendor proposals"
+      },
+      {
+        "src": "pmt-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "Vendor portal: suppliers register with their trade licence to bid on tenders"
+      }
+    ]
+  },
+  {
+    "slug": "revit-mcp",
+    "name": "Revit MCP Plugin",
+    "line": "Revit plugin and MCP server: 260 AI tools, standards enforcement, an audit log and a model-health dashboard.",
+    "group": "Developer tools",
+    "sector": "Engineering",
+    "status": "Beta",
+    "platforms": "Desktop (Windows, Revit add-in), Web (local dashboard), API",
+    "languages": "English",
+    "about": "A Revit plugin (add-in) and MCP server that lets AI assistants such as Claude build, query, tag, check and export Revit models in plain language. Alongside the AI tools it adds Guardian, an always-on layer that applies workset rules and records edits to protected elements, and a local web dashboard that shows model health, activity and standards violations. It ships as a Windows installer for Revit 2023 to 2027 with a 115-page user guide. It is in a firm-wide beta on design workstations.",
+    "ai": [
+      {
+        "title": "Build models by conversation",
+        "text": "Create walls, floors, ceilings, roofs, curtain walls, columns, beams, stairs, railings, doors, windows, levels, grids and rooms."
+      },
+      {
+        "title": "MEP, structural and site",
+        "text": "Ducts, pipes, conduit and cable trays with connections, plus foundations, braces, trusses, slabs and toposolids."
+      }
+    ],
+    "features": [
+      "Revit plugin and ribbon",
+      "Self-contained MCP server",
+      "Guardian standards layer",
+      "Model-health web dashboard",
+      "Safety settings and audit log",
+      "Firm-wide deployment",
+      "User guide and verification"
+    ],
+    "stack": [
+      "C# / .NET (net48, .NET 8, .NET 10)",
+      "Revit API",
+      "Model Context Protocol (stdio)",
+      "JSON-RPC 2.0 over TCP",
+      "ASP.NET Core (dashboard)",
+      "Inno Setup, winget, Chocolatey",
+      "GitHub Actions CI",
+      "Python (runtime verification scripts)"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "revit-mcp-1",
+        "w": 1440,
+        "h": 804,
+        "caption": "Illustration (AI-generated): a designer builds a Revit model by chatting with an AI assistant"
+      },
+      {
+        "src": "revit-mcp-2",
+        "w": 1440,
+        "h": 787,
+        "caption": "Real output: lighting-plan tags placed by the AI with L-shaped leaders and lined up in rows (sheet export from a test model)"
+      },
+      {
+        "src": "revit-mcp-3",
+        "w": 1440,
+        "h": 804,
+        "caption": "Illustration (AI-generated): a product photo rebuilt as a parametric Revit family"
+      },
+      {
+        "src": "revit-mcp-4",
+        "w": 1440,
+        "h": 804,
+        "caption": "Illustration (AI-generated): the model-health dashboard with health score, warning trend, standards violations and most used tools"
+      }
+    ]
+  },
+  {
+    "slug": "engineering-consultancy-website",
+    "name": "Engineering Consultancy Website",
+    "line": "Bilingual website for an Abu Dhabi engineering consultancy, with a content console and an AI newsroom.",
+    "group": "Websites",
+    "sector": "Engineering",
+    "status": "Live",
+    "platforms": "Web",
+    "languages": "English, Arabic",
+    "about": "The public website of an Abu Dhabi engineering consultancy working since 1986. Visitors browse the project portfolio by sector, read news, see open positions and send enquiries, in English or Arabic. Staff manage projects, clients, news and media from an admin console, and a scheduled AI writer drafts industry articles that are emailed to approvers and only go live once someone approves them.",
+    "ai": [
+      {
+        "title": "Scheduled AI newsroom with approval",
+        "text": "On a set schedule, the system searches the past week's regional industry news and drafts articles for approval."
+      },
+      {
+        "title": "Generate with AI in the news editor",
+        "text": "From the News & Events console, an editor enters a topic and focus keywords."
+      }
+    ],
+    "features": [
+      "Project portfolio",
+      "Company pages",
+      "Careers",
+      "News and events",
+      "Contact enquiries",
+      "Content console",
+      "Arabic version and search visibility"
+    ],
+    "stack": [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS",
+      "Radix UI",
+      "TipTap editor",
+      "NestJS 11",
+      "BullMQ + Redis",
+      "PostgreSQL 17",
+      "Prisma 6"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "engineering-consultancy-website-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Home page with company introduction and main navigation"
+      },
+      {
+        "src": "engineering-consultancy-website-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "Project portfolio with sector filters (energy, infrastructure, specialized structures, buildings, water)"
+      },
+      {
+        "src": "engineering-consultancy-website-3",
+        "w": 1440,
+        "h": 900,
+        "caption": "Project case page for a 2 GW solar plant, with client, location, size and services"
+      },
+      {
+        "src": "engineering-consultancy-website-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "News article page, published from the admin console"
+      }
+    ],
+    "url": "https://www.nco.ae"
+  },
+  {
+    "slug": "shaheen",
+    "name": "Shaheen",
+    "line": "A 24/7 scam-site hunter for UAE brands, investigated by a local AI model.",
+    "group": "Open source and labs",
+    "sector": "Cybersecurity",
+    "status": "Prototype",
+    "platforms": "Web, CLI",
+    "languages": "English, Arabic",
+    "about": "Built for the ScamShield AI Hackathon (42 Abu Dhabi with Abu Dhabi Police). Shaheen scores any link with reasons in English and Arabic, watches for new fake sites around the clock, and has a local AI model investigate what it flags, so no case data leaves the building. It grew out of a real case: a fake Bose store at the top of Google that led to a network of 93 fake storefronts.",
+    "ai": [
+      {
+        "title": "Local investigator",
+        "text": "Works each flagged case with a browser and a fixed set of tools, then writes a report that separates proof from inference."
+      }
+    ],
+    "features": [
+      "Link scoring with reasons",
+      "Five collectors for new scam sites",
+      "Evidence packs with file hashes",
+      "Google Maps watch",
+      "Threat summary for police",
+      "Simple mode for officers"
+    ],
+    "stack": [
+      "Python",
+      "FastAPI",
+      "SQLite",
+      "Headless Chromium",
+      "MCP tools",
+      "Local language model"
+    ],
+    "notes": [
+      "Weighted rules decide the verdict; the AI explains it and can never change a fraud or legitimate result",
+      "Reads public pages only, and never submits a form or solves a CAPTCHA",
+      "A takedown request needs an analyst to confirm the case"
+    ],
+    "shots": [
+      {
+        "src": "shaheen-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Live feed: two AI investigators working flagged stores"
+      },
+      {
+        "src": "shaheen-2",
+        "w": 1440,
+        "h": 1100,
+        "caption": "Case view: verdict, reasons in both languages and a screenshot of the fake store"
+      },
+      {
+        "src": "shaheen-3",
+        "w": 1440,
+        "h": 1300,
+        "caption": "Statistics from the live run"
+      },
+      {
+        "src": "shaheen-4",
+        "w": 1440,
+        "h": 1500,
+        "caption": "AI investigation: proven facts kept apart from inferences"
+      }
+    ],
+    "repo": "https://github.com/hamsathul/shaheen-hackathon"
+  },
+  {
+    "slug": "creed-fit",
+    "name": "Creed Fit",
+    "line": "A fitness and nutrition app with an AI coach that respects diabetes, blood pressure and cholesterol limits.",
+    "group": "Mobile and desktop",
+    "sector": "Health and fitness",
+    "status": "In development",
+    "platforms": "Android, iOS, API",
+    "languages": "English",
+    "about": "Creed Fit is a mobile app for people training and eating with a chronic condition such as type 2 diabetes, hypertension or high cholesterol. During onboarding each user gets a personal set of health rules (sodium, sugar, saturated fat and exercise limits), and every AI workout, meal plan, menu rating and coaching reply is checked against those rules. On top of that sits a community layer with a feed, groups, local events, trainers and weekly leaderboards.",
+    "ai": [
+      {
+        "title": "Cornerman AI coach",
+        "text": "A chat coach that knows the user's conditions, targets, what they ate today, recent workouts and latest readings."
+      },
+      {
+        "title": "Condition-safe workout generator",
+        "text": "The user picks gym or home, energy level and duration, and gets a full plan built from the exercise library."
+      },
+      {
+        "title": "Gym machine identification",
+        "text": "Take a photo of an unfamiliar gym machine (or type its name) and the app identifies it and shows matching exercises."
+      }
+    ],
+    "features": [
+      "Health onboarding and safety rules",
+      "Workouts",
+      "Nutrition ledger",
+      "Eating out (Buy Mode)",
+      "Vitals, labs and trends",
+      "Community feed and profiles",
+      "Groups, events and trainers",
+      "Weekly leaderboards",
+      "Symptom journal",
+      "Notifications"
+    ],
+    "stack": [
+      "Expo SDK 55 (React Native 0.83)",
+      "Expo Router",
+      "Zustand",
+      "NestJS 11",
+      "TypeORM",
+      "PostgreSQL 17",
+      "Socket.IO",
+      "Expo Push",
+      "Google Gemini on Vertex AI",
+      "LangChain"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "creed-fit-1",
+        "w": 780,
+        "h": 1734,
+        "caption": "Onboarding step 2"
+      },
+      {
+        "src": "creed-fit-2",
+        "w": 780,
+        "h": 1734,
+        "caption": "Exercise library filtered to chest"
+      },
+      {
+        "src": "creed-fit-3",
+        "w": 780,
+        "h": 1734,
+        "caption": "Exercise detail"
+      },
+      {
+        "src": "creed-fit-4",
+        "w": 780,
+        "h": 1734,
+        "caption": "Weekly meal plan"
+      },
+      {
+        "src": "creed-fit-5",
+        "w": 780,
+        "h": 1734,
+        "caption": "Cornerman AI coach"
+      },
+      {
+        "src": "creed-fit-6",
+        "w": 780,
+        "h": 1734,
+        "caption": "Add a restaurant and scan its menu from a photo, several photos or a PDF"
+      },
+      {
+        "src": "creed-fit-7",
+        "w": 780,
+        "h": 1734,
+        "caption": "Lab results"
+      }
+    ]
+  },
+  {
+    "slug": "zeta42-academy",
+    "name": "Zeta42 Academy Platform",
+    "line": "Website, booking, payments and an AI-tutored learning platform for an Abu Dhabi AI and robotics academy.",
+    "group": "AI platforms",
+    "sector": "Education",
+    "status": "Live",
+    "platforms": "Web, API",
+    "languages": "English",
+    "about": "Zeta42 teaches AI and robotics to working adults, companies, schools and children in Abu Dhabi, and supplies DOBOT robots. This platform runs the whole business: the public website and course catalogue, cohort booking and Stripe payments, a learning platform with quizzes and certificates, a digital in-person class flow with QR attendance, and portals for admins, instructors, students and parents. Gemini-powered features include a lesson tutor, an invite-only course advisor and a daily news blog.",
+    "ai": [
+      {
+        "title": "Lesson tutor",
+        "text": "A chat panel beside every lesson answers learner questions using that lesson's content, objectives and related lessons."
+      },
+      {
+        "title": "Tutor that learns from its conversations",
+        "text": "For each lesson the tutor distils the questions learners keep asking into short guidance notes that improve later answers."
+      }
+    ],
+    "features": [
+      "Website and course catalogue",
+      "Cohort booking",
+      "Payments and receipts",
+      "Learning platform",
+      "Certificates",
+      "In-person class flow",
+      "Kids' quest lessons",
+      "Admin, instructor and family portals",
+      "Workshops and events",
+      "Calendar, wallet and digital cards"
+    ],
+    "stack": [
+      "Next.js 16",
+      "React 19",
+      "NestJS 11",
+      "PostgreSQL",
+      "Drizzle ORM",
+      "Redis",
+      "BullMQ",
+      "Better Auth",
+      "Stripe",
+      "Cloudflare R2"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "zeta42-academy-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Home page: AI, robotics and embodied AI training in Abu Dhabi"
+      },
+      {
+        "src": "zeta42-academy-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "Learner lesson view: course outline with progress, the lesson, and an AI tutor that answers only from the lesson material"
+      },
+      {
+        "src": "zeta42-academy-3",
+        "w": 1440,
+        "h": 900,
+        "caption": "Admin enrolments: every booking with its cohort, payment, onboarding and enrolment status"
+      },
+      {
+        "src": "zeta42-academy-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "Programme page in the admin portal: catalogue details, skills and the module-by-module curriculum"
+      }
+    ],
+    "url": "https://www.zeta42.com"
+  },
+  {
+    "slug": "amlak",
+    "name": "Amlak Asset Management",
+    "line": "One register for a property portfolio: assets, leases, rent collection, costs and owner reporting.",
+    "group": "Business apps",
+    "sector": "Real estate",
+    "status": "Live",
+    "platforms": "Web, API",
+    "languages": "English",
+    "about": "Amlak replaces the spreadsheets a property owner or management office uses to run a portfolio. Staff keep every property, lease, cheque, expense and document in one place, see what is overdue or expiring, and send owners a monthly statement. Owners and leasing agents get their own logins that show only their records, and tenants and owners can open a read-only link without an account.",
+    "ai": [
+      {
+        "title": "Ask Claude about the portfolio",
+        "text": "Connect Claude Desktop, or any assistant that supports MCP, and ask questions such as what is overdue."
+      },
+      {
+        "title": "Cheque photos to payment drafts",
+        "text": "A photo of a cheque sent through the team's Discord assistant is read by Claude and turned into a draft payment for staff to confirm."
+      }
+    ],
+    "features": [
+      "Portfolio dashboard",
+      "Properties and valuation",
+      "Leases and contracts",
+      "Payments and collections",
+      "Expenses, maintenance and vendors",
+      "Finance and cash",
+      "Owners and owner statements",
+      "Leasing agents",
+      "Market intelligence",
+      "Documents and import"
+    ],
+    "stack": [
+      "Next.js 14 (App Router)",
+      "TypeScript",
+      "PostgreSQL",
+      "Drizzle ORM",
+      "Tailwind CSS + shadcn/ui",
+      "TanStack Query and Table",
+      "Recharts",
+      "MapLibre GL",
+      "ExcelJS, jsPDF",
+      "Model Context Protocol server"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "amlak-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Landing page with the demo portfolio register"
+      },
+      {
+        "src": "amlak-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "Portfolio dashboard: occupancy, collections, profit, value and today's action list"
+      },
+      {
+        "src": "amlak-3",
+        "w": 1440,
+        "h": 900,
+        "caption": "Property register with tenant, rent, yield and market value per unit"
+      },
+      {
+        "src": "amlak-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "Property page with the active lease and its cheque payment schedule"
+      }
+    ]
+  },
+  {
+    "slug": "autocad-mcp",
+    "name": "AutoCAD MCP Plugin",
+    "line": "AutoCAD plugin and MCP server: 188 AI tools to draw, edit, check and plot drawings, with built-in drawing QC.",
+    "group": "Developer tools",
+    "sector": "Engineering",
+    "status": "Beta",
+    "platforms": "Desktop (Windows, AutoCAD add-in), API",
+    "languages": "English",
+    "about": "A native .NET plugin (add-in) that loads inside AutoCAD 2021 to 2027 and exposes the drawing to AI assistants over the Model Context Protocol. Engineers ask in plain language (\"draw a 3-bedroom floor plan\", \"find the battery room nearest the toilet\", \"plot sheet A1 to PDF\") and the assistant creates, queries, modifies and visually checks the drawing. Read-only mode, confirmation for destructive actions and an audit log keep an unattended agent from damaging work.",
+    "ai": [
+      {
+        "title": "188 AutoCAD tools for AI assistants",
+        "text": "The assistant can control AutoCAD end to end, from drawing and plotting to 3D solids and Boolean operations."
+      },
+      {
+        "title": "Drawing quality control",
+        "text": "One call reads everything a check needs from a drawing: layers, styles, layouts, page setups, title-block attributes and xrefs."
+      },
+      {
+        "title": "Visual self-check",
+        "text": "The assistant takes a screenshot of the AutoCAD window after drawing and checks the layout before reporting."
+      }
+    ],
+    "features": [
+      "In-process AutoCAD plugin",
+      "Self-contained MCP server",
+      "Safety gates and audit log",
+      "Smaller tool catalogues",
+      "Optional browser bridge",
+      "Installer and release pipeline",
+      "Runtime verification suite"
+    ],
+    "stack": [
+      "C# / .NET (net48, .NET 8, .NET 10)",
+      "AutoCAD .NET API",
+      "Model Context Protocol (stdio)",
+      "JSON-RPC 2.0 over TCP",
+      "PdfSharp",
+      "Anthropic SDK + Roslyn scripting (AutoCode agent)",
+      "Inno Setup installer",
+      "GitHub Actions CI"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "autocad-mcp-1",
+        "w": 1440,
+        "h": 804,
+        "caption": "Illustration (AI-generated): an engineer drafts a floor plan in AutoCAD by chatting with an AI assistant"
+      },
+      {
+        "src": "autocad-mcp-2",
+        "w": 1440,
+        "h": 804,
+        "caption": "Illustration (AI-generated): drawing quality control: rule findings clouded on a copy of the sheet"
+      },
+      {
+        "src": "autocad-mcp-3",
+        "w": 1440,
+        "h": 804,
+        "caption": "Illustration (AI-generated): an overnight quality sweep across a project folder of drawings"
+      }
+    ]
+  },
+  {
+    "slug": "wealth-key",
+    "name": "Wealth Key",
+    "line": "Trilingual website and admin CMS for a Dubai real estate brokerage, with AI writing tools for its team.",
+    "group": "Websites",
+    "sector": "Real estate",
+    "status": "Live",
+    "platforms": "Web, API",
+    "languages": "English, Arabic, Chinese",
+    "about": "Wealth Key is a Dubai brokerage serving investors, family offices and overseas buyers. The public site shows its sale and rental listings (synced from the brokerage's listing system every 30 minutes), off-plan projects, agents, careers and journal posts in English, Arabic and Chinese. Behind it, an admin CMS lets the team edit every page text and SEO tag per language, manage listings and media, post jobs and articles and handle enquiries, with AI drafting articles, job ads and SEO metadata.",
+    "ai": [
+      {
+        "title": "AI journal writer",
+        "text": "From a topic, tone, audience and keywords, drafts an 800+ word article with title, tags and SEO description."
+      },
+      {
+        "title": "AI job description writer",
+        "text": "Generates the description, responsibilities, requirements, benefits and skills for a new opening from the title and a few details."
+      }
+    ],
+    "features": [
+      "Property listings",
+      "Off-plan projects",
+      "Enquiries inbox",
+      "Careers",
+      "Journal",
+      "Content and SEO management",
+      "Media and site assets"
+    ],
+    "stack": [
+      "Next.js 16",
+      "React 19",
+      "Tailwind CSS 4",
+      "next-intl",
+      "TipTap editor",
+      "NestJS 11",
+      "TypeORM",
+      "PostgreSQL",
+      "LangChain",
+      "Google Gemini"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "wealth-key-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Home page of the Wealth Key brokerage website"
+      },
+      {
+        "src": "wealth-key-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "Property search with sale/rent, type and community filters, fed from the brokerage's listing system"
+      },
+      {
+        "src": "wealth-key-3",
+        "w": 1440,
+        "h": 900,
+        "caption": "Listing detail page with photo gallery, key facts and the assigned agent"
+      },
+      {
+        "src": "wealth-key-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "WK Private page for the private investment advisory service"
+      }
+    ]
+  },
+  {
+    "slug": "agentville",
+    "name": "Agentville",
+    "line": "One live page for every AI coding agent on your computer, with a pixel farm view.",
+    "group": "Open source and labs",
+    "sector": "Developer tools",
+    "status": "Live",
+    "platforms": "macOS, Windows",
+    "languages": "English",
+    "about": "Agentville shows every Claude Code session, its subagents and Codex on one page: who is waiting for you, what each agent is doing and what it costs. You can answer questions, approve commands and send messages from the browser, or watch the agents work as farmers on a pixel farm. Everything runs on your own machine.",
+    "ai": [],
+    "features": [
+      "Agents sorted by what needs you",
+      "Answer questions and approve commands",
+      "Broadcast one message to several agents",
+      "All conversations in one timeline",
+      "Usage and cost tracking",
+      "Farm, factory and field worlds"
+    ],
+    "stack": [
+      "JavaScript",
+      "Node.js, no dependencies",
+      "Claude Code"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "agentville-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "The farm view, from a demo with made-up sessions"
+      },
+      {
+        "src": "agentville-2",
+        "w": 1400,
+        "h": 950,
+        "caption": "The robot factory world"
+      },
+      {
+        "src": "agentville-3",
+        "w": 1400,
+        "h": 950,
+        "caption": "All chats: every conversation in one timeline"
+      }
+    ],
+    "repo": "https://github.com/hamsathul/agentville"
+  },
+  {
+    "slug": "liwan-al-khair",
+    "name": "Liwan Al Khair",
+    "line": "A bilingual UAE marketplace where licensed local businesses sell products and book services.",
+    "group": "Mobile and desktop",
+    "sector": "Marketplace",
+    "status": "Staging",
+    "platforms": "Android, iOS, Web, API",
+    "languages": "Arabic, English",
+    "about": "Liwan Al Khair is a marketplace for the UAE where customers buy products and book services from licensed Emirati businesses, then follow each order to their door. One account can be a shopper, a business owner and a delivery partner at once, and every screen works in Arabic and English. Customers use an Android and iOS app, businesses run their shop from the same app, and the operations team manages approvals, payments and disputes from a web admin panel.",
+    "ai": [],
+    "features": [
+      "Shop products and book services",
+      "One account, three roles",
+      "Business onboarding with licence checks",
+      "Shelf and listing management",
+      "Basket, checkout and card payments",
+      "Bookings and quotations",
+      "Order tracking, invoices and refunds",
+      "Delivery",
+      "Earnings, payouts and ledger",
+      "Ratings, reviews and notifications"
+    ],
+    "stack": [
+      "React Native 0.86 + Expo SDK 57 (Expo Router)",
+      "Next.js 15 (website and admin panel)",
+      "NestJS 11",
+      "PostgreSQL 16",
+      "Prisma 6",
+      "Redis 7 + BullMQ",
+      "Stripe",
+      "S3-compatible storage (MinIO)",
+      "ClamAV",
+      "Google Places"
+    ],
+    "notes": [
+      "Arabic and English throughout, with full right-to-left layout in the app, website and admin panel",
+      "One account holds Customer, Business and Delivery Partner roles",
+      "Payments held until the customer confirms receipt, with every movement recorded in a ledger"
+    ],
+    "shots": [
+      {
+        "src": "liwan-al-khair-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Public website home page in English"
+      },
+      {
+        "src": "liwan-al-khair-2",
+        "w": 540,
+        "h": 1116,
+        "caption": "Customer app home: search, the Products and Services rooms"
+      },
+      {
+        "src": "liwan-al-khair-3",
+        "w": 540,
+        "h": 1116,
+        "caption": "Find the best match: pick a service, emirate and budget to get suggested businesses"
+      },
+      {
+        "src": "liwan-al-khair-4",
+        "w": 540,
+        "h": 1116,
+        "caption": "Order tracking with a time for every step"
+      },
+      {
+        "src": "liwan-al-khair-5",
+        "w": 540,
+        "h": 1116,
+        "caption": "Business owner's shelf of products with stock and visibility tags"
+      },
+      {
+        "src": "liwan-al-khair-6",
+        "w": 540,
+        "h": 1116,
+        "caption": "Adding a product with English and Arabic name and description"
+      }
+    ]
+  },
+  {
+    "slug": "sentinel",
+    "name": "Sentinel",
+    "line": "Site safety inspections where AI marks people and hazards on site photos for supervisors to review.",
+    "group": "AI platforms",
+    "sector": "Construction safety",
+    "status": "In development",
+    "platforms": "Web, API",
+    "languages": "English",
+    "about": "Sentinel is a safety inspection platform for construction site teams. Inspectors capture site photos, an AI service marks what it detects on each image, and every inspection and finding becomes a tracked record that supervisors review and close. The supervisor web portal, API and AI service are built; the inspector mobile app is next.",
+    "ai": [
+      {
+        "title": "Photo hazard detection",
+        "text": "A supervisor uploads a site photo in the AI Lab; the AI service returns boxes for people and objects."
+      }
+    ],
+    "features": [
+      "Supervisor portal",
+      "Inspections and findings",
+      "AI Lab",
+      "Accounts and access",
+      "Shared detection contract"
+    ],
+    "stack": [
+      "Next.js 16",
+      "React 19",
+      "Tailwind CSS 4",
+      "shadcn/ui",
+      "NestJS 11",
+      "Better Auth",
+      "TypeORM",
+      "PostgreSQL 18",
+      "pgvector",
+      "Redis"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "sentinel-1",
+        "w": 1440,
+        "h": 803,
+        "caption": "Concept illustration (AI-generated): safety-gear checks drawn on a site photo; this needs the fine-tuned detection model, which is not added yet"
+      },
+      {
+        "src": "sentinel-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "AI Lab: upload a site photo to run PPE and hazard detection"
+      },
+      {
+        "src": "sentinel-3",
+        "w": 1440,
+        "h": 803,
+        "caption": "Illustration (AI-generated): a site supervisor working through AI-flagged photos in the review queue"
+      },
+      {
+        "src": "sentinel-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "Review queue in dark theme: a supervisor confirms or dismisses each AI suggestion"
+      }
+    ]
+  },
+  {
+    "slug": "tailorsync",
+    "name": "TailorSync",
+    "line": "Point of sale, bespoke orders, stock and VAT books for tailoring, abaya and kandura shops in the GCC.",
+    "group": "Business apps",
+    "sector": "Tailoring and fashion",
+    "status": "Live",
+    "platforms": "Web, PWA (phone, tablet, desktop), API",
+    "languages": "English, Arabic",
+    "about": "TailorSync is a subscription web app for tailoring shops, abaya and kandura ateliers, fabric sellers and garment wholesalers in the UAE and wider GCC. The counter staff ring up sales and take custom orders with saved measurements and deposits, the workshop moves each garment through cutting, stitching and finishing, and the owner reads VAT, money owed and profit without a spreadsheet.",
+    "ai": [
+      {
+        "title": "AI help assistant",
+        "text": "A chat panel available on every screen (floating button on tablet and desktop, navbar icon on phones)."
+      },
+      {
+        "title": "Answers in the staff member's own language",
+        "text": "The assistant replies in the language of the question, such as Arabic, Hindi, Urdu, Malayalam, Bengali or English."
+      },
+      {
+        "title": "Voice questions",
+        "text": "Staff hold the mic and ask a question of up to 60 seconds."
+      }
+    ],
+    "features": [
+      "Point of sale",
+      "Bespoke orders",
+      "Barcodes and labels",
+      "Customer order tracking on WhatsApp",
+      "Sales invoices and credit notes",
+      "Inventory",
+      "Suppliers, purchases and expenses",
+      "Finance and VAT",
+      "GCC tax setup and e-invoicing readiness",
+      "Accounts and cash"
+    ],
+    "stack": [
+      "React 19",
+      "Vite 7",
+      "TanStack Router",
+      "Tailwind CSS 4",
+      "shadcn/ui",
+      "Zustand",
+      "NestJS 11",
+      "TypeORM",
+      "PostgreSQL 17",
+      "Socket.IO"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "tailorsync-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Home page with an animated point of sale preview"
+      },
+      {
+        "src": "tailorsync-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "Point of sale: a customer's basket with a made-to-measure item (size, colour, fabric, measurements) and VAT worked out"
+      },
+      {
+        "src": "tailorsync-3",
+        "w": 1440,
+        "h": 900,
+        "caption": "Customise a made-to-measure garment at the counter: size, colour, fabric and body measurements"
+      },
+      {
+        "src": "tailorsync-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "Order book with status, priority, branch, delivery date and balances owed"
+      }
+    ],
+    "url": "https://tailorsync.pro"
+  },
+  {
+    "slug": "ctd-international",
+    "name": "CTD International Website",
+    "line": "Site for a defence market-entry advisory, with leadership bios and a contact form that emails the partners.",
+    "group": "Websites",
+    "sector": "Defence advisory",
+    "status": "Live",
+    "platforms": "Web",
+    "languages": "English",
+    "about": "The website for CTD International, an advisory firm that helps defence companies enter US, European and GCC markets. Prospective clients read the firm's services, the co-founders' backgrounds and send an enquiry that goes straight to the partners' inboxes. A second version with new copy and layout from the client's prototype is built and waiting for sign-off.",
+    "ai": [],
+    "features": [
+      "Home page",
+      "Services",
+      "Leadership",
+      "Contact form",
+      "Offline caching"
+    ],
+    "stack": [
+      "Next.js 13 (App Router)",
+      "React 18",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "React Hook Form",
+      "Zod",
+      "Resend",
+      "Vercel"
+    ],
+    "notes": [
+      "Organization, WebSite and Person structured data built from one leadership data file",
+      "Sitemap whose last-modified dates come from the git history of each page's content",
+      "llms.txt and robots.txt for search and AI crawlers"
+    ],
+    "shots": [
+      {
+        "src": "ctd-international-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Home page hero"
+      },
+      {
+        "src": "ctd-international-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "Services: market entry, defence acquisition, and operations and communications"
+      },
+      {
+        "src": "ctd-international-3",
+        "w": 1440,
+        "h": 900,
+        "caption": "Contact form with direct email for each partner"
+      }
+    ],
+    "url": "https://www.ctd-international.com"
+  },
+  {
+    "slug": "doodle-booth",
+    "name": "Doodle Booth",
+    "line": "Turns a visitor's photo into a line drawing that a robot arm draws live.",
+    "group": "Open source and labs",
+    "sector": "Robotics",
+    "status": "Live",
+    "platforms": "Web",
+    "languages": "English",
+    "about": "Take a photo with any phone or computer and AI turns it into a clean black-and-white line drawing for the robot arm. It runs on an office Mac for events and in the cloud behind ZETA42 staff sign-in.",
+    "ai": [
+      {
+        "title": "Photo to line art",
+        "text": "Gemini redraws the photo as simple lines the arm can follow."
+      }
+    ],
+    "features": [
+      "Photo capture or upload",
+      "Photo to line drawing",
+      "Robot-arm output",
+      "Local and cloud versions"
+    ],
+    "stack": [
+      "Python",
+      "FastAPI",
+      "Gemini",
+      "Docker"
+    ],
+    "notes": [],
+    "shots": []
+  },
+  {
+    "slug": "robolab-desktop",
+    "name": "RobolaB Desktop",
+    "line": "Block-coding desktop app for the MIEO robot kit, with on-device camera and voice AI blocks for kids.",
+    "group": "Mobile and desktop",
+    "sector": "Education",
+    "status": "Live",
+    "platforms": "Desktop",
+    "languages": "English",
+    "about": "RobolaB sells the MIEO robotics kit to students and schools. RobolaB Desktop is the coding app that ships with it: children snap blocks together to make games and animations, then drive and program the MIEO robot over USB or Bluetooth. The app is built on the open-source OpenBlock editor (itself based on Scratch); the RobolaB team rebranded it, added the MIEO robot, eight new extension families including on-device face, body, object, speech and text recognition, and a release pipeline for Windows, macOS and Linux.",
+    "ai": [
+      {
+        "title": "Face Sense",
+        "text": "Blocks that count faces in the camera or on the stage, read the expression on each face, and report face positions and features."
+      },
+      {
+        "title": "Body Sense",
+        "text": "Blocks that find people and hands and report where body parts are, for movement games and gesture-driven robots."
+      }
+    ],
+    "features": [
+      "MIEO robot support",
+      "Arena and Upload modes",
+      "On-demand board toolchains",
+      "Camera and voice extensions",
+      "IoT and weather blocks",
+      "RobolaB branding and project format",
+      "Release pipeline"
+    ],
+    "stack": [
+      "Electron 15",
+      "React 16",
+      "Scratch / OpenBlock (forked)",
+      "Blockly",
+      "MicroPython (ESP32)",
+      "Arduino CLI",
+      "MediaPipe Tasks",
+      "Vosk (WebAssembly)",
+      "Tesseract.js",
+      "jsQR"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "robolab-desktop-1",
+        "w": 1440,
+        "h": 844,
+        "caption": "Block editor with the MIEO robot selected: a Face Sense program that reads a face's expression from the camera and makes the robot react"
+      },
+      {
+        "src": "robolab-desktop-2",
+        "w": 1440,
+        "h": 844,
+        "caption": "Upload mode: the blocks are turned into MicroPython for the MIEO robot, shown live beside the program"
+      },
+      {
+        "src": "robolab-desktop-3",
+        "w": 1440,
+        "h": 844,
+        "caption": "Extension library filtered to AI and machine learning: Face, Object, Body, Speech and Vision Sense, all running on the computer"
+      },
+      {
+        "src": "robolab-desktop-4",
+        "w": 1440,
+        "h": 844,
+        "caption": "Body Sense blocks for poses and hands, used here to drive the robot when a finger is raised"
+      }
+    ]
+  },
+  {
+    "slug": "karyasthan",
+    "name": "Karyasthan",
+    "line": "Rent, repairs and records for Kerala families with property back home, plus an AI assistant for questions.",
+    "group": "AI platforms",
+    "sector": "Real estate",
+    "status": "Live",
+    "platforms": "Web, API",
+    "languages": "English",
+    "about": "Karyasthan is a multi-family SaaS for Kerala households who own rental property and are often split between relatives abroad and family on the ground. Owners track rent, arrears and deposits per unit, send receipts and reminders, log repairs and proof photos for vacant plots, and keep documents in one place, with per-property access for each family member. An AI assistant answers questions about the estate with sources, fills in forms from a conversation, reads lease documents and drafts actions for the owner to confirm.",
+    "ai": [
+      {
+        "title": "Ask Karyasthan",
+        "text": "Owners ask questions in plain language ('who hasn't paid this month?') and get answers grounded in their own properties and rent."
+      },
+      {
+        "title": "Confirm-before-act actions",
+        "text": "The assistant can propose raising a maintenance request or drafting a rent reminder."
+      }
+    ],
+    "features": [
+      "Monthly overview",
+      "Rent ledger and receipts",
+      "Properties, units and leases",
+      "Property care",
+      "Documents",
+      "People and access",
+      "Reports, search and notifications",
+      "Billing and plans",
+      "Platform admin console",
+      "Help Center"
+    ],
+    "stack": [
+      "NestJS 11",
+      "React 19",
+      "Vite 6",
+      "PostgreSQL 16",
+      "pgvector",
+      "Prisma 6",
+      "Google Vertex AI (Gemini)",
+      "Cloudflare R2",
+      "Web Push",
+      "Telegram Bot API"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "karyasthan-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Public landing page: an AI steward for family property in Kerala"
+      },
+      {
+        "src": "karyasthan-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "Monthly overview: rent collected vs expected, arrears, properties and the family activity feed"
+      },
+      {
+        "src": "karyasthan-3",
+        "w": 1440,
+        "h": 900,
+        "caption": "Rent tracker: who has paid, who is due or overdue, with one-click recording and receipts"
+      },
+      {
+        "src": "karyasthan-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "Property detail with units, tenants, leases and the audit timeline"
+      }
+    ],
+    "url": "https://ai-karyasthan.com"
+  },
+  {
+    "slug": "mymandapam",
+    "name": "MyMandapam",
+    "line": "Booking, payments and accounts for wedding and event halls in Kerala, usable from any phone.",
+    "group": "Business apps",
+    "sector": "Event venues",
+    "status": "Live",
+    "platforms": "Web, API",
+    "languages": "English, Malayalam",
+    "about": "MyMandapam is a SaaS for owners of wedding and event halls (mandapams). Staff take bookings on a shared calendar that blocks double-booking across halls, record advance and balance payments, issue GST invoices and receipts, track expenses and see profit and loss. Each venue gets its own workspace and public page, can accept enquiries from a widget on its own website, and can invite team members with roles. The app runs in English and Malayalam.",
+    "ai": [
+      {
+        "title": "Ask the Help Center",
+        "text": "Inside a venue workspace, staff type a how-to question and get an answer drawn from the help articles, in English or Malayalam."
+      }
+    ],
+    "features": [
+      "Venue dashboard and calendar",
+      "Bookings",
+      "Payments, invoices and receipts",
+      "Expenses, ledger and P&L",
+      "Customers",
+      "Online enquiries",
+      "Team members and roles",
+      "Platform admin console",
+      "Marketing site and SEO"
+    ],
+    "stack": [
+      "Next.js 16 (App Router)",
+      "React 18",
+      "Tailwind CSS",
+      "Radix UI",
+      "NestJS 11",
+      "PostgreSQL 16",
+      "Prisma 6",
+      "Socket.IO",
+      "PDFKit",
+      "Google Vertex AI (Gemini)"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "mymandapam-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Public landing page for wedding and event venue owners"
+      },
+      {
+        "src": "mymandapam-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "Venue dashboard: monthly booking calendar, today's and upcoming events, outstanding balances and revenue"
+      },
+      {
+        "src": "mymandapam-3",
+        "w": 1440,
+        "h": 900,
+        "caption": "All events with filters, payment status, balances, export and Excel import"
+      },
+      {
+        "src": "mymandapam-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "New booking form with hall selection and timing"
+      }
+    ],
+    "url": "https://mymandapam.app"
+  },
+  {
+    "slug": "bimco-technology",
+    "name": "BIMCO Technology Website",
+    "line": "3D portfolio site for a BIM and digital engineering firm, with 40+ project pages.",
+    "group": "Websites",
+    "sector": "Construction",
+    "status": "Live",
+    "platforms": "Web",
+    "languages": "English",
+    "about": "A marketing site for a UAE firm that delivers BIM modelling, coordination and digital engineering for airports, museums, stadiums, towers and resorts. Visitors move through services, projects by sector, the firm's digital and AI offer, team, careers and contact over a live 3D particle terrain that changes shape per section. Every service and project also has its own plain page so search engines and link previews can read it.",
+    "ai": [],
+    "features": [
+      "3D landing",
+      "3D section navigation",
+      "Services",
+      "Project portfolio",
+      "SEO pages",
+      "Contact"
+    ],
+    "stack": [
+      "Next.js 16 (App Router)",
+      "React 19",
+      "TypeScript",
+      "Three.js",
+      "React Three Fiber",
+      "GSAP",
+      "tsParticles",
+      "Tailwind CSS v4",
+      "Vercel"
+    ],
+    "notes": [
+      "Real-time WebGL particle terrain with noise-based shape generators per section",
+      "GSAP page transitions and a 3D cylinder carousel",
+      "Separate desktop (drag) and mobile (swipe with dot indicators) gallery layouts"
+    ],
+    "shots": [
+      {
+        "src": "bimco-technology-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Landing view with the 3D particle terrain"
+      },
+      {
+        "src": "bimco-technology-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "3D view: twelve services as cards over the 3D terrain"
+      },
+      {
+        "src": "bimco-technology-3",
+        "w": 1440,
+        "h": 900,
+        "caption": "3D view: project portfolio by sector"
+      },
+      {
+        "src": "bimco-technology-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "Services index page for search engines and sharing"
+      }
+    ],
+    "url": "https://www.bimco.ae"
+  },
+  {
+    "slug": "lfm3-omni-lab",
+    "name": "LFM3-Omni Lab",
+    "line": "Talk, type or show images to an AI model that runs entirely on your own computer.",
+    "group": "Open source and labs",
+    "sector": "Local AI",
+    "status": "Live",
+    "platforms": "macOS, Windows",
+    "languages": "English",
+    "about": "One conversation page for the open LFM3-Omni-2B model. It takes text, speech, images, recordings and video, and answers in writing or out loud. After the model downloads, nothing leaves the machine unless you turn on web access.",
+    "ai": [],
+    "features": [
+      "Live voice mode",
+      "Images, audio and video input",
+      "Local tools",
+      "Optional web search",
+      "Native window"
+    ],
+    "stack": [
+      "Python",
+      "MLX",
+      "llama.cpp"
+    ],
+    "notes": [],
+    "shots": [],
+    "repo": "https://github.com/hamsathul/lfm3-omni-lab"
+  },
+  {
+    "slug": "tailorsync-customer-app",
+    "name": "TailorSync Customer App",
+    "line": "A white-label app where a tailoring shop's customers follow their orders.",
+    "group": "Mobile and desktop",
+    "sector": "Tailoring and fashion",
+    "status": "In development",
+    "platforms": "Android, iOS",
+    "languages": "English, Arabic",
+    "about": "Customers of a TailorSync shop sign in with a phone code and see their orders, invoices and measurements, with push notifications when an order moves. Each shop's app ships under its own brand.",
+    "ai": [],
+    "features": [
+      "Phone-code sign-in",
+      "Orders, invoices and measurements",
+      "Push notifications",
+      "Own branding per shop"
+    ],
+    "stack": [
+      "React Native",
+      "Expo",
+      "TypeScript"
+    ],
+    "notes": [],
+    "shots": []
+  },
+  {
+    "slug": "scribe",
+    "name": "Scribe",
+    "line": "Private PDF toolbox and AI research notebooks for an engineering firm, with structural and CAD tools.",
+    "group": "AI platforms",
+    "sector": "Engineering",
+    "status": "Live",
+    "platforms": "Web, API",
+    "languages": "English",
+    "about": "Scribe is an internal web platform that gives engineers an in-house alternative to online PDF sites. Staff merge, convert, OCR and sign PDFs on the company's own server, then group documents into notebooks and ask questions that are answered with page-level citations. It also hosts engineering tools: ACI 318 beam design from ETABS exports, a drawing-set BOQ estimator and a table builder that inserts schedules into AutoCAD.",
+    "ai": [
+      {
+        "title": "Chat across documents with citations",
+        "text": "Ask a question across every source in a notebook."
+      },
+      {
+        "title": "Summaries, suggested questions and study documents",
+        "text": "Each source gets a summary, each notebook gets suggested questions, and one click produces a briefing, FAQ, study guide or timeline."
+      },
+      {
+        "title": "Reads scans, screenshots, audio and videos",
+        "text": "Image-only PDF pages, screenshots and audio files are transcribed when added."
+      }
+    ],
+    "features": [
+      "PDF toolbox",
+      "OCR for scanned documents",
+      "Digital signatures",
+      "Notebooks",
+      "Sharing and live co-editing",
+      "Structural beam design",
+      "CAD tools",
+      "Admin, sign-in and audit trail"
+    ],
+    "stack": [
+      "React 19",
+      "Vite 6",
+      "Tailwind CSS",
+      "FastAPI",
+      "SQLAlchemy 2",
+      "Celery 5",
+      "Redis 7",
+      "PostgreSQL 16",
+      "pgvector",
+      "LangChain"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "scribe-1",
+        "w": 1440,
+        "h": 803,
+        "caption": "Illustration (AI-generated): asking a question across a notebook's documents and opening the cited page"
+      },
+      {
+        "src": "scribe-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "Notebook workspace: sources, team chat with Ask AI, and the Studio panel for briefings, FAQs and study guides"
+      },
+      {
+        "src": "scribe-3",
+        "w": 1440,
+        "h": 803,
+        "caption": "Illustration (AI-generated): a notebook's knowledge graph of people, organisations and standards, beside a mind map"
+      },
+      {
+        "src": "scribe-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "Beam design: every beam from an ETABS workbook checked against ACI 318, with exports and AutoCAD insert (sample model)"
+      }
+    ]
+  },
+  {
+    "slug": "atlas-inventory-erp",
+    "name": "Atlas Inventory ERP",
+    "line": "Inventory ERP for an IT retailer, from purchase orders to the sale of each serial-numbered unit.",
+    "group": "Business apps",
+    "sector": "IT distribution",
+    "status": "Live",
+    "platforms": "Web",
+    "languages": "English",
+    "about": "Atlas is an inventory and sales ERP built for a UAE IT hardware retailer. It tracks every serialized unit from purchase order to delivery, resolves per-customer sell prices automatically, moves stock between stores and warehouses, and prints or scans barcode labels. Staff get a single system for purchasing, stock control, multi-store transfers, and customer-aware pricing.",
+    "ai": [
+      {
+        "title": "Research and multi-agent assistant",
+        "text": "A built-in research and chat service that can run a multi-cycle deep-research agent with web search."
+      }
+    ],
+    "features": [
+      "Master data",
+      "Per-serial stock",
+      "Storage locations",
+      "Versioned pricing",
+      "Purchasing",
+      "Sales",
+      "Transfers",
+      "Barcode labels and scanning",
+      "Search",
+      "Roles and audit"
+    ],
+    "stack": [
+      "Next.js 16",
+      "React 19",
+      "Tailwind v4",
+      "shadcn/ui",
+      "NestJS 11",
+      "TypeORM",
+      "PostgreSQL 17",
+      "Turborepo"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "atlas-inventory-erp-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Operations dashboard: stock value, open orders, today's sales and receipts, low-stock bins"
+      },
+      {
+        "src": "atlas-inventory-erp-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "Delivered sales order with the customer-margin price rule and delivery note per serial"
+      },
+      {
+        "src": "atlas-inventory-erp-3",
+        "w": 1440,
+        "h": 900,
+        "caption": "Product record with current buy and sell price, margin and stock by store and bin"
+      },
+      {
+        "src": "atlas-inventory-erp-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "Per-serial stock view: every unit with its store, bin, status and cost"
+      }
+    ]
+  },
+  {
+    "slug": "blue-diamond-abaya",
+    "name": "Blue Diamond Abaya & Sheila",
+    "line": "Bilingual site for an Abu Dhabi abaya maker that gets walk-in customers to the right door.",
+    "group": "Websites",
+    "sector": "Fashion retail",
+    "status": "Live",
+    "platforms": "Web",
+    "languages": "English, Arabic",
+    "about": "A marketing and wayfinding site for an abaya shop trading in Abu Dhabi since 1990. Many customers looked for the shop inside the nearby mall and never arrived, so every page leads with where the shop actually is, opening hours and a one-tap WhatsApp or call. Visitors can also see ready-to-wear and made-to-measure prices, fabrics, alterations, measurement and care guides, in English or Arabic.",
+    "ai": [],
+    "features": [
+      "Home page",
+      "Visit and directions",
+      "Product and service pages",
+      "Guides",
+      "FAQ",
+      "Arabic site",
+      "WhatsApp prefill"
+    ],
+    "stack": [
+      "Next.js 16 (static export)",
+      "React 19 Server Components",
+      "Tailwind CSS v4",
+      "TypeScript",
+      "Schema.org JSON-LD",
+      "Vercel"
+    ],
+    "notes": [
+      "Zero client-side JavaScript: every page is a static server-rendered HTML file",
+      "One source of truth for name, address, phone and hours, reused by every page and the structured data",
+      "Local-search setup that matches the Google Business Profile: LocalBusiness JSON-LD with map, plus code and social profiles"
+    ],
+    "shots": [
+      {
+        "src": "blue-diamond-abaya-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Home page with the hero film and shop details"
+      },
+      {
+        "src": "blue-diamond-abaya-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "Visit page: map pinning the shop behind Lulu Express, with walking directions"
+      },
+      {
+        "src": "blue-diamond-abaya-3",
+        "w": 1440,
+        "h": 900,
+        "caption": "Abayas page: the collection, fabrics and starting prices"
+      },
+      {
+        "src": "blue-diamond-abaya-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "Custom tailoring page: made-to-measure abayas from AED 100"
+      }
+    ],
+    "url": "https://bluediamondabaya.com"
+  },
+  {
+    "slug": "python-foundations-lab",
+    "name": "Python Foundations Lab",
+    "line": "Learn Python in the browser, with runnable examples and labs that check your answers.",
+    "group": "Open source and labs",
+    "sector": "Education",
+    "status": "Live",
+    "platforms": "Web",
+    "languages": "English",
+    "about": "An introduction to Python with short notes, editable code cells, quick questions and labs that mark themselves. Real Python runs inside the browser, so there is nothing to install.",
+    "ai": [],
+    "features": [
+      "Six sessions",
+      "Runnable code cells",
+      "Self-checking labs",
+      "Progress saved in the browser"
+    ],
+    "stack": [
+      "JavaScript",
+      "Pyodide",
+      "Web Workers"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "python-foundations-lab-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Course overview"
+      }
+    ],
+    "url": "https://python-lab-site-alpha.vercel.app",
+    "repo": "https://github.com/hamsathul/python-lab-site"
+  },
+  {
+    "slug": "tal",
+    "name": "TAL",
+    "line": "Recruiting platform for talent agencies: AI candidate search, CV parsing, outreach sequences and an ATS.",
+    "group": "AI platforms",
+    "sector": "Recruitment",
+    "status": "Live",
+    "platforms": "Web, API",
+    "languages": "English",
+    "about": "TAL is a recruiting platform for talent acquisition agencies and in-house HR teams. Recruiters describe the person they need in plain language or paste a job description, and the AI turns it into filters for a search across hundreds of millions of professional profiles. Found candidates move into projects, email sequences and per-job hiring pipelines, with interviews, calendars, client companies and hiring teams managed in the same place.",
+    "ai": [
+      {
+        "title": "Plain-language candidate search",
+        "text": "A recruiter types something like 'senior engineers who built search infrastructure at B2B SaaS companies'."
+      },
+      {
+        "title": "Search from a job description",
+        "text": "Upload a job description (PDF, DOCX or text) or paste it, and the AI extracts the search criteria."
+      },
+      {
+        "title": "CV parsing into candidate profiles",
+        "text": "Uploaded CVs, one at a time or in a batch, are converted to text and the AI fills a structured profile."
+      }
+    ],
+    "features": [
+      "Talent search",
+      "Sourcing projects",
+      "Email sequences and tracking",
+      "Jobs and hiring pipelines",
+      "Candidate database",
+      "Interviews and intake meetings",
+      "Client outreach",
+      "Clients, departments and hiring teams",
+      "Calendar, tasks and mailbox",
+      "Job seeker portal"
+    ],
+    "stack": [
+      "NestJS 11",
+      "TypeORM",
+      "PostgreSQL",
+      "Socket.IO",
+      "React 18",
+      "Vite 5",
+      "Tailwind CSS",
+      "TanStack Query",
+      "Together AI (Llama 3.3 70B)",
+      "Coresignal API"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "tal-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Public landing page for talent acquisition agencies"
+      },
+      {
+        "src": "tal-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "Landing section showing how a plain-language request becomes a structured candidate search"
+      },
+      {
+        "src": "tal-3",
+        "w": 1440,
+        "h": 900,
+        "caption": "Recruiter dashboard with candidate and job counts, calendar and tasks"
+      },
+      {
+        "src": "tal-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "Talent search: plain-language query, job description, Boolean or advanced filters"
+      }
+    ]
+  },
+  {
+    "slug": "optimus-os",
+    "name": "Optimus OS",
+    "line": "Platform for UAE audit and accounting firms: AI bookkeeping, tax returns, audit files and AML in one place.",
+    "group": "Business apps",
+    "sector": "Audit and accounting",
+    "status": "Live",
+    "platforms": "Web, API, MCP",
+    "languages": "English",
+    "about": "Optimus OS is a multi-tenant platform for UAE audit and accounting firms. A firm runs all of its clients in one place, each with its own isolated books. AI reads invoices and statements into journal lines for review, and the platform produces trial balances, financial statements, VAT and corporate tax returns, statutory audit files and anti-money-laundering records. Firms can also connect AI assistants to their data through a secured MCP endpoint.",
+    "ai": [
+      {
+        "title": "Document extraction",
+        "text": "Upload invoices, receipts, statements, spreadsheets or a Google Sheet link."
+      },
+      {
+        "title": "Account matching",
+        "text": "Suggests the three most likely ledger accounts for each line with a calibrated confidence score."
+      },
+      {
+        "title": "GenBI: ask the books",
+        "text": "Ask a question about a client's books in plain English; the model writes SQL that passes a guard and runs read-only."
+      }
+    ],
+    "features": [
+      "Client onboarding",
+      "Bookkeeping",
+      "Banking and counterparties",
+      "Financial statements and close",
+      "UAE tax",
+      "Statutory audit",
+      "AML/CFT",
+      "Firm administration",
+      "Platform console"
+    ],
+    "stack": [
+      "React 19",
+      "Vite 7",
+      "React Router 7",
+      "TanStack Query",
+      "Tailwind CSS 4",
+      "Recharts",
+      "NestJS 11",
+      "PostgreSQL 18 + pgvector",
+      "Row-level security",
+      "BullMQ on Valkey"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "optimus-os-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Command Center: the firm's client portfolio with the active client context"
+      },
+      {
+        "src": "optimus-os-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "AI extraction queue: upload invoices, receipts and statements for OCR and account matching, then review before posting"
+      },
+      {
+        "src": "optimus-os-3",
+        "w": 1440,
+        "h": 900,
+        "caption": "GenBI: ask the client's books a question in plain English, answered by read-only SQL"
+      },
+      {
+        "src": "optimus-os-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "UAE tax workspace: VAT201, corporate tax, FAF, ICV and e-invoicing computed from the ledger"
+      }
+    ],
+    "url": "https://audit.creedfit.fit"
+  },
+  {
+    "slug": "blue-diamond-technology",
+    "name": "Blue Diamond Technology Website",
+    "line": "Bilingual company site for an Abu Dhabi AI consultancy, with service pages, case studies and 30 articles.",
+    "group": "Websites",
+    "sector": "AI consultancy",
+    "status": "Live",
+    "platforms": "Web",
+    "languages": "English, Arabic",
+    "about": "The public website for Blue Diamond Technology, an Abu Dhabi AI and software consultancy. Prospects can read what each of the five licensed services delivers, browse seventeen delivered platforms, read field-note articles and send a project brief. An Arabic right-to-left version covers the main sections.",
+    "ai": [],
+    "features": [
+      "Home page",
+      "Service pages",
+      "Work portfolio",
+      "Field notes",
+      "Approach and About",
+      "Brief form",
+      "Arabic site",
+      "Legal pages"
+    ],
+    "stack": [
+      "Next.js 16 (App Router)",
+      "React 19",
+      "Tailwind CSS v4",
+      "TypeScript",
+      "Resend",
+      "next/og",
+      "Vercel"
+    ],
+    "notes": [
+      "English and Arabic with a separate right-to-left root layout",
+      "Per-route Open Graph images generated at build time",
+      "Structured data on every page type: ProfessionalService, Service, FAQPage, Article, BreadcrumbList"
+    ],
+    "shots": [
+      {
+        "src": "blue-diamond-technology-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Home page hero with client logo strip"
+      },
+      {
+        "src": "blue-diamond-technology-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "Service detail page: AI development"
+      },
+      {
+        "src": "blue-diamond-technology-3",
+        "w": 1440,
+        "h": 900,
+        "caption": "Selected work: index of delivered projects"
+      },
+      {
+        "src": "blue-diamond-technology-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "Field notes: articles index"
+      }
+    ],
+    "url": "https://bluediamondme.com"
+  },
+  {
+    "slug": "proposal-estimator",
+    "name": "Proposal Estimator",
+    "line": "A Claude plugin that turns a tender package into a priced proposal.",
+    "group": "Open source and labs",
+    "sector": "Engineering",
+    "status": "Live",
+    "platforms": "Claude plugin",
+    "languages": "English",
+    "about": "Reads tender documents for engineering consultancy work, compares the staffing they ask for with the people you have, and produces a commercial proposal with pricing. Every extracted item points back to its source file, page and row so it can be checked.",
+    "ai": [],
+    "features": [
+      "Tender analysis",
+      "Staffing gap analysis",
+      "Pricing from a rate card",
+      "Source references for every item"
+    ],
+    "stack": [
+      "Claude plugin",
+      "Excel output"
+    ],
+    "notes": [],
+    "shots": [],
+    "repo": "https://github.com/hamsathul/claude_proposal_estimator"
+  },
+  {
+    "slug": "magpie",
+    "name": "Magpie",
+    "line": "Phone capture app that turns trade-show booth photos and voice notes into a searchable supplier database.",
+    "group": "AI platforms",
+    "sector": "Hardware sourcing",
+    "status": "Archived",
+    "platforms": "Web (installable PWA), API",
+    "languages": "English",
+    "about": "Built for a buyer sourcing IoT and robotics hardware at the IOTE 2026 expo in Shenzhen and the Huaqiangbei and Guangzhou wholesale markets. At each booth the operator takes up to six photos, scans QR codes and records a short voice note on their phone; captures are stored on the device and upload when signal returns.",
+    "ai": [
+      {
+        "title": "Booth extraction from photos and voice",
+        "text": "One background call per booth reads all its photos, voice notes, scanned codes and hall hints together and fills in the supplier record."
+      },
+      {
+        "title": "Voice debrief transcription and translation",
+        "text": "The operator's voice note, in English, Arabic or Mandarin (even mixed), is transcribed word for word and rendered in clean English."
+      },
+      {
+        "title": "No invented prices",
+        "text": "Prices, minimum orders and lead times are filled only when printed in a photo, encoded in a QR code or said in the voice note."
+      }
+    ],
+    "features": [
+      "Offline-first booth capture",
+      "QR and barcode scanner",
+      "Live sourcing dashboard",
+      "Booth record and return visits",
+      "Follow-up tracking",
+      "Halls and duplicate cleanup",
+      "Processing queue and outbox",
+      "Exports",
+      "Accounts"
+    ],
+    "stack": [
+      "Next.js 16",
+      "React 19",
+      "NestJS 11",
+      "PostgreSQL 17",
+      "Drizzle ORM",
+      "BullMQ + Redis",
+      "Socket.IO",
+      "Better Auth",
+      "React Flow + dagre",
+      "Gemini on Vertex AI (@google/genai)"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "magpie-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Dashboard graph: every supplier and product grouped by hall, with prices, turnkey flags and follow-up status (sample data)"
+      },
+      {
+        "src": "magpie-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "List view of captured products with sample price, MOQ, category and tags"
+      },
+      {
+        "src": "magpie-3",
+        "w": 1440,
+        "h": 900,
+        "caption": "Visit history with the voice-note transcript in English, and tools to add a return visit for AI extraction"
+      }
+    ]
+  },
+  {
+    "slug": "alif-crm",
+    "name": "Alif CRM",
+    "line": "Real estate CRM for UAE brokers, with an AI assistant agents use from Telegram and WhatsApp.",
+    "group": "Business apps",
+    "sector": "Real estate",
+    "status": "Live",
+    "platforms": "Web, API, Telegram, WhatsApp",
+    "languages": "English",
+    "about": "Alif CRM is a CRM for UAE real estate brokerages and property managers. It covers the sales side (contacts, leads, deals, viewings, off-plan projects) and the rental side (buildings, units, leases, rent and post-dated cheques), plus invoicing, expenses, escrow, commissions and owner statements. Agents can also work the CRM from Telegram or WhatsApp by typing or sending a voice note to the Alif AI assistant.",
+    "ai": [
+      {
+        "title": "Alif AI assistant on Telegram and WhatsApp",
+        "text": "Agents message the bot in plain language to search, create and update contacts, leads, deals, viewings and tasks."
+      },
+      {
+        "title": "Voice notes",
+        "text": "Agents can send a voice note instead of typing; it is transcribed and handled like a text request."
+      }
+    ],
+    "features": [
+      "Contacts and leads",
+      "Deals and commissions",
+      "Viewings, tasks and activity",
+      "Listings and off-plan projects",
+      "Buildings, units and owners",
+      "Rentals",
+      "Maintenance and inspections",
+      "Finance",
+      "Reports",
+      "Website enquiries"
+    ],
+    "stack": [
+      "Next.js 16",
+      "React 19",
+      "Tailwind CSS 4",
+      "NestJS 11",
+      "TypeORM",
+      "PostgreSQL",
+      "Redis",
+      "LangChain",
+      "Together AI (Kimi K2.5, Whisper)",
+      "Telegram Bot API"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "alif-crm-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Alif CRM landing page: a real estate CRM with an AI assistant on WhatsApp and Telegram"
+      },
+      {
+        "src": "alif-crm-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "Leads pipeline: buyer, tenant and investor enquiries by stage with budget and source"
+      },
+      {
+        "src": "alif-crm-3",
+        "w": 1440,
+        "h": 900,
+        "caption": "Building portfolio with floors, units and occupancy per building"
+      },
+      {
+        "src": "alif-crm-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "Lease register with rent, payment plan and cheque count per tenant"
+      }
+    ],
+    "url": "https://alifcrm.com"
+  },
+  {
+    "slug": "blue-diamond-convention-centre",
+    "name": "Blue Diamond International Convention Centre",
+    "line": "Website for a two-hall wedding and events venue in Kerala, with WhatsApp booking and a photo gallery.",
+    "group": "Websites",
+    "sector": "Event venues",
+    "status": "Live",
+    "platforms": "Web",
+    "languages": "English",
+    "about": "The official website for a wedding and convention venue on the Palakkad to Pattambi road in Kerala. Families and companies planning an event can compare the two air-conditioned halls, browse the gallery, read common questions and contact the venue on WhatsApp or by phone in one tap. The site has a light and a dark theme and works from small phones up to large screens.",
+    "ai": [],
+    "features": [
+      "Home page",
+      "Halls",
+      "Gallery",
+      "About",
+      "Contact",
+      "Two themes"
+    ],
+    "stack": [
+      "Next.js 16 (App Router)",
+      "React 19",
+      "Tailwind CSS v4",
+      "shadcn/ui",
+      "next-themes",
+      "Vitest",
+      "Playwright",
+      "Vercel"
+    ],
+    "notes": [
+      "EventVenue and LocalBusiness structured data, sitemap and robots generated by Next.js",
+      "An llms.txt file that gives AI assistants accurate venue facts",
+      "Social sharing previews generated per page"
+    ],
+    "shots": [
+      {
+        "src": "blue-diamond-convention-centre-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Home page hero for the convention centre"
+      },
+      {
+        "src": "blue-diamond-convention-centre-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "Halls and spaces with capacities"
+      },
+      {
+        "src": "blue-diamond-convention-centre-3",
+        "w": 1440,
+        "h": 900,
+        "caption": "Photo gallery with lightbox viewer"
+      },
+      {
+        "src": "blue-diamond-convention-centre-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "About page: the venue's story and location"
+      }
+    ],
+    "url": "https://www.bluediamondicc.com"
+  },
+  {
+    "slug": "cv-optimizer",
+    "name": "CV Optimizer",
+    "line": "A Claude plugin that rewrites a CV for a specific job description.",
+    "group": "Open source and labs",
+    "sector": "Recruitment",
+    "status": "Live",
+    "platforms": "Claude plugin",
+    "languages": "English",
+    "about": "Takes a CV in PDF, Word or Markdown, compares each section with the job description and produces an edited Word or PDF version, with a summary of what changed and which gaps remain.",
+    "ai": [],
+    "features": [
+      "PDF, Word and Markdown input",
+      "Section-by-section analysis",
+      "Word or PDF output",
+      "Summary of changes and gaps"
+    ],
+    "stack": [
+      "Claude plugin"
+    ],
+    "notes": [],
+    "shots": [],
+    "repo": "https://github.com/hamsathul/claude_cv_optimizer"
+  },
+  {
+    "slug": "tawasul",
+    "name": "Tawasul",
+    "line": "No-code multi-agent AI platform for citizen services, loan arrears reviews and country briefings.",
+    "group": "AI platforms",
+    "sector": "Government",
+    "status": "Prototype",
+    "platforms": "Web, API, WhatsApp, Telegram",
+    "languages": "English, Arabic",
+    "about": "Tawasul is a proof of concept built for three challenges set by the UAE Ministry of Energy & Infrastructure. Staff design AI agents and multi-step workflows without code, an orchestrator routes citizen and officer requests to them, and a council of AI advisors debates high-stakes cases before a human officer signs off. The same agents answer citizens on the web, WhatsApp, Telegram and voice, and build source-checked country briefings for leadership.",
+    "ai": [
+      {
+        "title": "Master orchestrator",
+        "text": "Reads a free-text request and either routes it to the right specialist agent or hands it to a human."
+      },
+      {
+        "title": "Council of AI advisors",
+        "text": "Compliance, citizen-advocate, risk and devil's-advocate agents argue a case over two rounds; a chair agent issues a verdict."
+      },
+      {
+        "title": "Answers grounded in policy",
+        "text": "Agents search indexed policy documents and cite the clause they relied on."
+      }
+    ],
+    "features": [
+      "Agent Studio",
+      "Citizen service portal",
+      "Housing loan arrears workspace",
+      "Country intelligence briefing",
+      "Officer co-pilot and leadership command center",
+      "Knowledge base and live connectors",
+      "Omnichannel front doors"
+    ],
+    "stack": [
+      "React 18",
+      "Vite",
+      "Ant Design",
+      "Tailwind CSS 4",
+      "React Flow",
+      "Recharts",
+      "FastAPI",
+      "LangChain",
+      "Gemini 3.5 Flash (Vertex AI)",
+      "PostgreSQL + pgvector"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "tawasul-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Country intelligence briefing: convene a council of AI research agents for a source-checked leadership brief"
+      },
+      {
+        "src": "tawasul-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "Agent Studio: chain agents into parallel and single stages on a visual workflow canvas"
+      },
+      {
+        "src": "tawasul-3",
+        "w": 1440,
+        "h": 900,
+        "caption": "Citizen concierge: describe a need by text or voice and the AI finds the right service (demo persona)"
+      },
+      {
+        "src": "tawasul-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "Officer co-pilot: case queue ranked by risk across web and WhatsApp, with an AI brief and officer decision panel"
+      }
+    ]
+  },
+  {
+    "slug": "inventory-management",
+    "name": "Inventory Management",
+    "line": "Asset register for an engineering office: tag and label kit, count it desk by desk, sync staff from the ERP.",
+    "group": "Business apps",
+    "sector": "Engineering",
+    "status": "Live",
+    "platforms": "Web, API, Windows print agent",
+    "languages": "English",
+    "about": "An in-house system for an engineering consultancy's IT and admin team to track every laptop, monitor, phone, SIM and piece of furniture across its offices. The team tags and labels assets, assigns them to people and desks, walks the office with a phone to count equipment seat by seat, and sees equipment on floor plans and server racks. Branches and employees sync from the company ERP, and staff sign in with their ERP accounts.",
+    "ai": [],
+    "features": [
+      "Asset register and lifecycle",
+      "Components and custom builds",
+      "Labels and printing",
+      "Office stock counts",
+      "Locations, floor plans and racks",
+      "People",
+      "Catalog, stock and purchasing",
+      "Requests and issues",
+      "ERP integration",
+      "Bulk import and settings"
+    ],
+    "stack": [
+      "Next.js 16",
+      "React 19",
+      "Tailwind CSS 4",
+      "TanStack Query",
+      "React Konva",
+      "NestJS 11",
+      "TypeORM",
+      "PostgreSQL",
+      "PDFKit",
+      "ZPL label printing"
+    ],
+    "notes": [
+      "Phone-friendly count mode for walking the office desk by desk",
+      "Pull-based print agent: the office label printer needs no inbound firewall rules",
+      "Single sign-on with company ERP accounts, with local accounts as a fallback"
+    ],
+    "shots": [
+      {
+        "src": "inventory-management-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Dashboard: total assets and value, status breakdown, purchase orders and recent activity"
+      },
+      {
+        "src": "inventory-management-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "Asset register filtered to laptops, with tag, status, assignee and location"
+      },
+      {
+        "src": "inventory-management-3",
+        "w": 1440,
+        "h": 900,
+        "caption": "Asset record with item, location and cost details, current holder and a timeline of assignments and handovers"
+      },
+      {
+        "src": "inventory-management-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "Floor plan editor with zones, rooms, desks and a desk legend"
+      }
+    ]
+  },
+  {
+    "slug": "tariq-riaz-website",
+    "name": "Tariq Riaz Website",
+    "line": "Full Shopify store for a UAE jewellery house: collections, product pages, quote requests, events, press and a blog.",
+    "group": "Websites",
+    "sector": "Jewellery retail",
+    "status": "Live",
+    "platforms": "Web (Shopify)",
+    "languages": "English",
+    "about": "The online store for Tariq Riaz, a UAE jewellery house known for expandable rings, bracelets and earrings. I built the full Shopify site: the brand story, eight signature collections, jewellery by type, product pages with photo galleries and quote requests, and sections for events, awards, news and a blog. Visitors can message the brand on WhatsApp from any page and sign up for news of new collections.",
+    "ai": [],
+    "features": [
+      "Brand story",
+      "Eight signature collections",
+      "Shop by jewellery type",
+      "Product galleries",
+      "Request a quote",
+      "WhatsApp chat",
+      "Events and awards",
+      "News and blog",
+      "Newsletter sign-up",
+      "Customer accounts"
+    ],
+    "stack": [
+      "Shopify",
+      "Custom Liquid theme",
+      "Klaviyo",
+      "Google Tag Manager",
+      "WhatsApp chat"
+    ],
+    "notes": [
+      "Pieces priced on request use a quote request in place of checkout",
+      "Collection pages filter by price, colour and jewellery material",
+      "Prices in AED with a free priority shipping banner for UAE buyers"
+    ],
+    "shots": [
+      {
+        "src": "tariq-riaz-website-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Home page with the brand film"
+      },
+      {
+        "src": "tariq-riaz-website-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "Collection page with filters for price, colour and material"
+      },
+      {
+        "src": "tariq-riaz-website-3",
+        "w": 1440,
+        "h": 900,
+        "caption": "Product page with photo gallery and a request-a-quote button for pieces priced on request"
+      },
+      {
+        "src": "tariq-riaz-website-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "Events: the trade shows and exhibitions where the collections are shown"
+      }
+    ],
+    "url": "https://www.tariqriaz.com"
+  },
+  {
+    "slug": "local-tts",
+    "name": "Local TTS",
+    "line": "Narration, voice cloning and transcription that run on a Mac without the cloud.",
+    "group": "Open source and labs",
+    "sector": "Local AI",
+    "status": "Live",
+    "platforms": "macOS",
+    "languages": "English, Arabic",
+    "about": "A set of command-line tools for producing voiceovers and captions on an Apple Silicon Mac. English and Arabic speech, cloned voices and word-timed transcripts, with models kept on the machine.",
+    "ai": [],
+    "features": [
+      "English and Arabic speech",
+      "Voice cloning",
+      "Transcripts and captions"
+    ],
+    "stack": [
+      "Python",
+      "MLX",
+      "Qwen3-TTS",
+      "XTTS-v2",
+      "Whisper"
+    ],
+    "notes": [],
+    "shots": []
+  },
+  {
+    "slug": "robolab-lms",
+    "name": "RobolaB LMS",
+    "line": "Learning platform for MIEO kit owners and schools, with AI that drafts whole courses, lessons and quizzes.",
+    "group": "AI platforms",
+    "sector": "Education",
+    "status": "Prototype",
+    "platforms": "Web, API",
+    "languages": "English",
+    "about": "RobolaB wants every MIEO kit buyer and partner school to follow structured project tutorials. This learning platform prototype gives students, teachers, school admins, OEM partners and RobolaB staff their own roles, lets teachers run classrooms, and lets course authors generate a full course outline with lesson content from a title in one step.",
+    "ai": [
+      {
+        "title": "One-click course generation",
+        "text": "An author enters a course title, level and category; the AI drafts the module and lesson structure with durations."
+      },
+      {
+        "title": "Lesson content assistant",
+        "text": "Inside the lesson editor, authors generate a lesson draft for review and editing before saving."
+      },
+      {
+        "title": "Quiz question generation",
+        "text": "Generates multiple-choice and true/false questions for a lesson."
+      }
+    ],
+    "features": [
+      "Roles and permissions",
+      "Course builder",
+      "Classrooms",
+      "Quizzes and progress",
+      "Gamification",
+      "Notifications"
+    ],
+    "stack": [
+      "Next.js 16",
+      "React 19",
+      "shadcn/ui",
+      "Tailwind CSS 4",
+      "NestJS 11",
+      "TypeORM",
+      "PostgreSQL",
+      "Socket.IO",
+      "LangChain",
+      "Together AI (Llama 4 Maverick)"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "robolab-lms-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Course catalog filtered by level and topic: robotics, electronics and game development courses"
+      },
+      {
+        "src": "robolab-lms-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "Course page with modules, lessons, downloadable resources and the learner's progress"
+      },
+      {
+        "src": "robolab-lms-3",
+        "w": 1440,
+        "h": 900,
+        "caption": "Course builder: enter a title, level and category, then 'AI Generate Full Course' drafts modules, lessons and lesson content (shown, not run)"
+      },
+      {
+        "src": "robolab-lms-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "Lesson editor with lesson type, parts list and the 'AI Write Content' assistant (shown, not run)"
+      }
+    ]
+  },
+  {
+    "slug": "richmond-hill-school-erp",
+    "name": "Richmond Hill School ERP",
+    "line": "School ERP with admin, teacher and parent portals for an Abu Dhabi nursery and day-care.",
+    "group": "Business apps",
+    "sector": "Education",
+    "status": "Live",
+    "platforms": "Web, API",
+    "languages": "English",
+    "about": "Richmond Hill opened a new nursery and day-care in Abu Dhabi with no software and no historic data. This ERP runs admissions, families and students, daily attendance with automatic day-care hours, fees and VAT invoices, HR with WPS payroll, and reporting. Teachers record attendance and post class activities, and parents follow their children, fees and pickups from a phone-friendly portal.",
+    "ai": [],
+    "features": [
+      "Admissions",
+      "Students and families",
+      "Attendance and day-care hours",
+      "Finance",
+      "HR and payroll",
+      "Teacher portal",
+      "Parent portal",
+      "Reports and notifications",
+      "Settings, roles and guided tours"
+    ],
+    "stack": [
+      "Next.js 16",
+      "React 19",
+      "NestJS 11",
+      "PostgreSQL 16",
+      "TypeORM",
+      "Tailwind CSS 4",
+      "shadcn/ui",
+      "PDFKit",
+      "Resend",
+      "driver.js"
+    ],
+    "notes": [
+      "About 67 screens across admin, teacher and parent portals over 16 API modules",
+      "Eight roles with resource:action permissions, editable at runtime",
+      "Day-care hour engine that handles day-care only, KG with day-care add-on, and seasonal camps"
+    ],
+    "shots": [
+      {
+        "src": "richmond-hill-school-erp-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Public enquiry form parents fill in before a school tour"
+      },
+      {
+        "src": "richmond-hill-school-erp-2",
+        "w": 1440,
+        "h": 836,
+        "caption": "Finance overview: billed, collected and outstanding, with the fee catalogue and 5% VAT (test data)"
+      },
+      {
+        "src": "richmond-hill-school-erp-3",
+        "w": 1440,
+        "h": 732,
+        "caption": "Admissions pipeline from enquiry to tour to enrolled (test data)"
+      },
+      {
+        "src": "richmond-hill-school-erp-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "Teacher portal: daily check-in and check-out with daycare hours (test data)"
+      }
+    ]
+  },
+  {
+    "slug": "tariq-riaz-lookbook",
+    "name": "Tariq Riaz Lookbook",
+    "line": "A private online catalogue of a jeweller's collections, for invited clients only.",
+    "group": "Websites",
+    "sector": "Jewellery retail",
+    "status": "Live",
+    "platforms": "Web",
+    "languages": "English, Arabic",
+    "about": "A members-only presentation site for a fine jewelry house. Invited clients sign in to browse collections and pieces in a magazine-style layout, read the story behind each collection, watch its film, and enquire about a piece. All product content is managed in Shopify; the site renders it through a read-only proxy so Shopify tokens never reach the browser. English and Arabic with right-to-left support.",
+    "ai": [],
+    "features": [
+      "Collections catalogue",
+      "Product detail",
+      "Story content",
+      "Invite-only access",
+      "Enquiries",
+      "Profile",
+      "Admin panel",
+      "Read-only Shopify proxy"
+    ],
+    "stack": [
+      "React 19",
+      "Vite 7",
+      "TypeScript",
+      "TanStack Router",
+      "TanStack Query",
+      "Tailwind v4",
+      "Strapi v5",
+      "PostgreSQL",
+      "Shopify Storefront API"
+    ],
+    "notes": [
+      "English and Arabic with right-to-left layout",
+      "Content managed entirely in Shopify via a read-only Storefront proxy, keeping tokens server-side",
+      "Serif type and gold accents to match the brand"
+    ],
+    "shots": [
+      {
+        "src": "tariq-riaz-lookbook-1",
+        "w": 1409,
+        "h": 840,
+        "caption": "Lookbook home: the signature collections catalogue for invited clients"
+      },
+      {
+        "src": "tariq-riaz-lookbook-2",
+        "w": 1409,
+        "h": 840,
+        "caption": "Collection cards with lifestyle photography and a short story for each collection"
+      },
+      {
+        "src": "tariq-riaz-lookbook-3",
+        "w": 1409,
+        "h": 840,
+        "caption": "A collection page: the Circle of Life story and its pieces with prices"
+      },
+      {
+        "src": "tariq-riaz-lookbook-4",
+        "w": 1409,
+        "h": 840,
+        "caption": "Piece detail with photo gallery, price, description and tags"
+      }
+    ]
+  },
+  {
+    "slug": "halo-oracle",
+    "name": "Halo Oracle",
+    "line": "An AI oracle that asks five language models, lets them debate, and records the verified answer on-chain.",
+    "group": "AI platforms",
+    "sector": "Web3",
+    "status": "Prototype",
+    "platforms": "Web, API",
+    "languages": "English",
+    "about": "Halo Oracle answers questions that smart contracts and prediction markets need settled, such as 'Did X happen by date Y?'. It searches the web, sends the question and the sources to five different language models, optionally runs a debate round where the models critique each other, and an aggregator model writes the final answer with a score for each model. The answer can stay off-chain, be written directly to a registry contract, or go through Chainlink CRE nodes for decentralised consensus.",
+    "ai": [
+      {
+        "title": "Council of AI answers (informed mixture of agents)",
+        "text": "An analyzer model turns the question into focused web searches."
+      },
+      {
+        "title": "AI debate mode",
+        "text": "Models critique each other round-robin, give an agreement score, list strengths and weaknesses, and refine their answers."
+      }
+    ],
+    "features": [
+      "Ask the oracle",
+      "Custom oracles",
+      "Oracle chat and history",
+      "Live workflow view",
+      "On-chain answer registry",
+      "Chainlink CRE verification",
+      "Dashboard and access control",
+      "Developer API"
+    ],
+    "stack": [
+      "NestJS 11",
+      "Express",
+      "TypeScript",
+      "PostgreSQL",
+      "TypeORM",
+      "LangChain",
+      "Together AI",
+      "OpenAI SDK (Together endpoint)",
+      "Tavily",
+      "Socket.io / WebSocket"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "halo-oracle-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Ask an oracle: pick the oracle, verification mode and debate mode, then send the question to five models"
+      },
+      {
+        "src": "halo-oracle-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "Custom oracles, each with its own proposer models, research depth and scoring (sample oracles)"
+      },
+      {
+        "src": "halo-oracle-3",
+        "w": 1440,
+        "h": 900,
+        "caption": "Create an oracle: name, specialty, research settings and the proposer models"
+      },
+      {
+        "src": "halo-oracle-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "Role management with fine-grained permissions for the oracle and markets platforms"
+      }
+    ]
+  },
+  {
+    "slug": "tariq-riaz-innercircle",
+    "name": "Tariq Riaz InnerCircle",
+    "line": "Invitation-only referral club where jewellery clients share pieces, earn points and reach VIP discounts.",
+    "group": "Business apps",
+    "sector": "Jewellery retail",
+    "status": "Live",
+    "platforms": "Web, API",
+    "languages": "English, Arabic",
+    "about": "InnerCircle is a members-only portal for Tariq Riaz's loyal customers. Members browse the live Shopify catalogue, send a piece to a friend over WhatsApp or email with a single-use 25% code, and earn points when that friend buys. Shopify order webhooks credit the referrer, upgrade them to VIP and keep every discount code in sync, while the brand team runs members, purchases, referrals, events and sign-ups from an admin console.",
+    "ai": [],
+    "features": [
+      "Invitation-only member portal",
+      "Live Shopify catalogue",
+      "WhatsApp and email referrals",
+      "Points, VIP tiers and rewards",
+      "Shareable product pages",
+      "Events and news",
+      "Interest sign-ups",
+      "Admin console",
+      "Member activity analytics"
+    ],
+    "stack": [
+      "React 19",
+      "TypeScript",
+      "Vite 7",
+      "TanStack Router",
+      "TanStack Query",
+      "Tailwind CSS 4",
+      "Framer Motion",
+      "Strapi 5",
+      "PostgreSQL",
+      "Shopify Admin API"
+    ],
+    "notes": [
+      "English and Arabic with full right-to-left layout",
+      "Shopify order webhook with HMAC signature check",
+      "Single-use discount codes created and removed through the Shopify Admin API"
+    ],
+    "shots": [
+      {
+        "src": "tariq-riaz-innercircle-1",
+        "w": 1440,
+        "h": 803,
+        "caption": "Member catalogue: live Shopify pieces with prices, in a three-column grid"
+      },
+      {
+        "src": "tariq-riaz-innercircle-2",
+        "w": 1440,
+        "h": 803,
+        "caption": "Product details with photo gallery, price, stock status and description"
+      },
+      {
+        "src": "tariq-riaz-innercircle-3",
+        "w": 1440,
+        "h": 803,
+        "caption": "Member home: points, VIP status, referrals and the three steps to earn rewards"
+      },
+      {
+        "src": "tariq-riaz-innercircle-4",
+        "w": 1440,
+        "h": 803,
+        "caption": "VIP status: the Silver, Gold and Platinum ambassador tiers and what each unlocks"
+      }
+    ]
+  },
+  {
+    "slug": "robolab-website",
+    "name": "RobolaB Website",
+    "line": "Marketing site for the MIEO robotics kit, with project library, school offer and app downloads.",
+    "group": "Websites",
+    "sector": "Education",
+    "status": "Live",
+    "platforms": "Web",
+    "languages": "English",
+    "about": "RobolaB makes the MIEO DIY robotics kit and a Scratch-style coding app for young learners and schools. The website introduces the kits, lists 50+ projects by level, explains the offer for schools and partners, and is where families download the desktop coding app for their computer.",
+    "ai": [],
+    "features": [
+      "Home and kit showcase",
+      "Kit line-up",
+      "Project library",
+      "App downloads",
+      "Schools and partnerships",
+      "Contact form"
+    ],
+    "stack": [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "Framer Motion",
+      "Resend",
+      "Vercel"
+    ],
+    "notes": [
+      "Download buttons always point at the latest desktop release, so the site never needs a redeploy for a new version",
+      "Generated Open Graph images, sitemap, robots rules and web app manifest",
+      "Animated, kid-friendly design built with Framer Motion"
+    ],
+    "shots": [
+      {
+        "src": "robolab-website-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Home page for the MIEO robotics kit"
+      },
+      {
+        "src": "robolab-website-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "Kit line-up: MIEO, MIEO Pro and the Combo Pack"
+      },
+      {
+        "src": "robolab-website-3",
+        "w": 1440,
+        "h": 900,
+        "caption": "Project library filtered by games, beginner, intermediate and advanced"
+      },
+      {
+        "src": "robolab-website-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "Desktop coding app downloads for Windows, macOS and Linux"
+      }
+    ],
+    "url": "https://www.robolablearn.com"
+  },
+  {
+    "slug": "halo-markets",
+    "name": "Halo Markets",
+    "line": "Prediction markets on BNB Chain where an AI oracle researches and settles each outcome.",
+    "group": "AI platforms",
+    "sector": "Web3",
+    "status": "Staging",
+    "platforms": "Web, API",
+    "languages": "English",
+    "about": "Halo Markets lets people trade YES/NO outcome tokens on real-world questions in crypto, politics, economics, sports and more. Prices move on an on-chain bonding curve, and when a market closes an AI oracle researches the question on the web, asks several language models, and writes the result to the chain. Traders connect a wallet, mint free test collateral, follow live charts and earn points, while admins run markets, users, whitelists and rewards from a separate panel. It runs on BNB Chain testnet with a NestJS backend and a React web app.",
+    "ai": [
+      {
+        "title": "AI settlement of markets",
+        "text": "When a market passes its end time, a scheduled job sends the question to the Halo AI oracle."
+      },
+      {
+        "title": "Question helper for market creators",
+        "text": "While creating a market, the AI rewrites a rough idea into a clear yes/no question with a deadline."
+      }
+    ],
+    "features": [
+      "Market browser",
+      "Market page and trading",
+      "On-chain contracts",
+      "Bitcoin Up or Down rounds",
+      "Oracle resolution explorer",
+      "News-to-market",
+      "Wallet profiles and portfolio",
+      "Points, referrals and leaderboard",
+      "Market discussion",
+      "USDH test-token faucet"
+    ],
+    "stack": [
+      "React 19",
+      "Vite 7",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "shadcn/ui",
+      "wagmi 2 + viem",
+      "RainbowKit",
+      "TanStack Query",
+      "lightweight-charts",
+      "Socket.io"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "halo-markets-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Landing page for the permissionless prediction market"
+      },
+      {
+        "src": "halo-markets-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "Oracle API plans, from free off-chain answers to Chainlink-run resolution"
+      },
+      {
+        "src": "halo-markets-3",
+        "w": 1440,
+        "h": 900,
+        "caption": "Economic calendar of macro events filtered by country and impact"
+      },
+      {
+        "src": "halo-markets-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "Testnet faucet for USDH, the collateral token used in every market"
+      }
+    ],
+    "url": "https://halomarkets.vercel.app"
+  },
+  {
+    "slug": "document-qa",
+    "name": "Document QA",
+    "line": "Checks engineering drawings and reports for document-control defects before they are issued to the client.",
+    "group": "Business apps",
+    "sector": "Engineering",
+    "status": "In development",
+    "platforms": "CLI, Claude Code skill",
+    "languages": "English",
+    "about": "Engineering deliverables go out with wrong document numbers, stale revisions, missing approvals or leftover file paths, and each one has to be reissued. This tool reads a PDF deliverable's title block, revision table, approval block, page headers and file properties, compares them with the project's own numbering rules and template, and reports every defect by severity. It runs from the command line or as a Claude Code skill, and finishes with an AI visual review of pages the rules cannot read.",
+    "ai": [
+      {
+        "title": "AI visual review",
+        "text": "After the rule checks, the AI looks at the cover and at every page with too little text to read, such as screenshots and scans."
+      },
+      {
+        "title": "Runs as a Claude Code skill",
+        "text": "A document controller can ask Claude to check a file or folder; Claude runs the check suite and reads the findings."
+      }
+    ],
+    "features": [
+      "Identity and numbering checks",
+      "Title-block completeness",
+      "Revision and approval integrity",
+      "Page integrity and PDF production quality",
+      "Per-project rules and templates",
+      "Coverage-first report"
+    ],
+    "stack": [
+      "Python 3.12",
+      "pypdf",
+      "PyYAML",
+      "poppler-utils",
+      "ImageMagick",
+      "pytest",
+      "Claude Code skill"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "document-qa-1",
+        "w": 1440,
+        "h": 803,
+        "caption": "Illustration (AI-generated): title-block, numbering and revision defects flagged by severity before a drawing is issued"
+      },
+      {
+        "src": "document-qa-2",
+        "w": 1440,
+        "h": 803,
+        "caption": "Illustration (AI-generated): the command-line check report with pass and fail lines and a coverage summary"
+      },
+      {
+        "src": "document-qa-3",
+        "w": 1440,
+        "h": 803,
+        "caption": "Illustration (AI-generated): the AI visual review circling pages that carry a stray dialog box or desktop taskbar"
+      }
+    ]
+  },
+  {
+    "slug": "ndc-corporate-website",
+    "name": "NDC Corporate Website",
+    "line": "Corporate website for a UAE development consortium, with every page editable through a built-in CMS.",
+    "group": "Websites",
+    "sector": "Infrastructure",
+    "status": "In development",
+    "platforms": "Web",
+    "languages": "English",
+    "about": "NDC is a UAE consortium that qualifies, structures and governs development projects with five founding companies. Its website explains the consortium, its execution model, sectors and a filterable record of 14 projects to government bodies, landowners and investors. The NDC team edits every page, project and article from a content admin built into the same app, and changes go live without a rebuild.",
+    "ai": [],
+    "features": [
+      "Home and audience routes",
+      "Consortium",
+      "Execution model",
+      "Projects",
+      "Sectors",
+      "Insights",
+      "Company pages",
+      "Content admin"
+    ],
+    "stack": [
+      "Next.js 16",
+      "React 19",
+      "Payload CMS 3",
+      "PostgreSQL 17",
+      "Tailwind CSS 4",
+      "GSAP + Lenis",
+      "Docker Compose",
+      "Caddy",
+      "Playwright + axe-core",
+      "Vitest"
+    ],
+    "notes": [
+      "The CMS runs inside the website itself, so pages read content directly with no separate content server",
+      "Pages refresh on publish without a rebuild",
+      "Editor and administrator roles, with legal copy locked to administrators"
+    ],
+    "shots": [
+      {
+        "src": "ndc-corporate-website-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Home page hero with the consortium's positioning and two calls to action"
+      },
+      {
+        "src": "ndc-corporate-website-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "Audience router: a horizontal story with a separate path for each stakeholder, such as investors and landowners"
+      },
+      {
+        "src": "ndc-corporate-website-3",
+        "w": 1440,
+        "h": 900,
+        "caption": "Projects index with sector filters and the founding companies' track record"
+      },
+      {
+        "src": "ndc-corporate-website-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "Project page with location, asset type and the delivering company"
+      }
+    ]
+  },
+  {
+    "slug": "aviation-trainer",
+    "name": "ZETA42 Aviation Trainer",
+    "line": "Browser-based 3D turbofan training for maintenance students and pilots, with an AI guide.",
+    "group": "AI platforms",
+    "sector": "Aviation training",
+    "status": "Live",
+    "platforms": "Web",
+    "languages": "English, Arabic",
+    "about": "A training platform structured around Part-66 and ATPL fundamentals. In the first module, students remove and install 22 parts of a generic high-bypass turbofan, study the airflow, run the engine on a test bed under fault scenarios and work three repair jobs from work order to tech log sign-off. The pilot track runs the same engine from the flight deck. It is teaching content and does not replace approved manuals.",
+    "ai": [
+      {
+        "title": "AI maintenance guide",
+        "text": "Coaches the student through each task and answers questions about the part or step in front of them."
+      }
+    ],
+    "features": [
+      "22 removal and installation tasks",
+      "Exploded, cutaway and airflow views",
+      "Engine runs with faults",
+      "Repair jobs to tech log sign-off",
+      "Pilot track",
+      "Tool and part scoring"
+    ],
+    "stack": [
+      "WebGL 3D",
+      "JavaScript",
+      "Vercel"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "aviation-trainer-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Turbofan Module Trainer: removing the left fan cowl with the AI guide alongside"
+      },
+      {
+        "src": "aviation-trainer-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "Module list: turbofan live, borescope and robotic NDT planned"
+      }
+    ],
+    "url": "https://aviation-trainer.vercel.app"
+  },
+  {
+    "slug": "portoff",
+    "name": "Portoff",
+    "line": "Courier platform for UAE shippers: instant quotes, bookings, tracking and AI customs document reading.",
+    "group": "Business apps",
+    "sector": "Logistics",
+    "status": "Archived",
+    "platforms": "Web, API",
+    "languages": "English",
+    "about": "Portoff is a shipping platform for a UAE-based freight forwarder serving both walk-in retail senders and business accounts. Customers get a price from the company's own carrier rate cards, book a shipment, pay online and track it; staff manage rate cards, zones, surcharges, invoices and users. Two AI tools sit on top: Navis, a chat assistant that quotes and tracks shipments, and PortClear, which reads customs and trade documents and turns them into structured data.",
+    "ai": [
+      {
+        "title": "Navis shipping assistant",
+        "text": "A chat assistant in the customer and staff portal."
+      },
+      {
+        "title": "PortClear customs document reader",
+        "text": "Upload a commercial invoice, packing list or other trade document (PDF or image)."
+      },
+      {
+        "title": "Duty and landed-cost research in PortClear chat",
+        "text": "Ask PortClear about import duties for a product or an uploaded document."
+      }
+    ],
+    "features": [
+      "PortExpress retail shipping",
+      "Business bookings",
+      "Rate engine",
+      "Surcharges",
+      "Shipment tracking",
+      "Payments",
+      "Invoicing and finance",
+      "PortView customer portal",
+      "Users, businesses and roles",
+      "Marketing site"
+    ],
+    "stack": [
+      "Next.js 15",
+      "React 19",
+      "NestJS 11",
+      "PostgreSQL",
+      "Prisma 6",
+      "Redis + Bull",
+      "Mistral AI",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "TanStack Query"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "portoff-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Portview home: shipments in transit, upcoming bookings, payments and support at a glance (placeholder figures)"
+      },
+      {
+        "src": "portoff-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "Navis AI assistant panel: track a shipment, check rates, look up or create bookings by chat (no AI call made)"
+      },
+      {
+        "src": "portoff-3",
+        "w": 1440,
+        "h": 900,
+        "caption": "PortClear AI: upload a trade document to extract its data, check compliance and prepare the customs declaration"
+      },
+      {
+        "src": "portoff-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "Rate zones with their assigned countries for export and import pricing (sample zones)"
+      }
+    ]
+  },
+  {
+    "slug": "iindbrain-website",
+    "name": "IINDBRAIN Website",
+    "line": "Marketing site for a UAE-hosted company 'second brain' that answers questions with cited sources.",
+    "group": "Websites",
+    "sector": "Enterprise AI",
+    "status": "In development",
+    "platforms": "Web",
+    "languages": "English",
+    "about": "IINDBRAIN sells an AI 'second brain' that indexes a company's own systems and answers staff questions with links to the source documents, hosted in a UAE cloud region or on the customer's servers. This site presents the enterprise offer, a separate Personal product with a waitlist, and a blog. Visitors can book a private briefing or join the beta waitlist through validated forms that email the team.",
+    "ai": [],
+    "features": [
+      "Enterprise landing page",
+      "Personal product page",
+      "Briefing request and waitlist forms",
+      "MDX blog",
+      "Animated knowledge-graph hero",
+      "SEO and sharing"
+    ],
+    "stack": [
+      "Next.js 16 (App Router)",
+      "React 19",
+      "Tailwind CSS 4",
+      "TypeScript",
+      "Zod",
+      "Resend",
+      "MDX",
+      "Vitest",
+      "Playwright"
+    ],
+    "notes": [
+      "Framework-free canvas engine with pure, unit-tested geometry and query-demo logic",
+      "Respects reduced-motion settings and pauses the animation when off screen",
+      "Accessibility pass with automated checks in end-to-end tests"
+    ],
+    "shots": [
+      {
+        "src": "iindbrain-website-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Company landing page with the animated knowledge graph and a sample question"
+      },
+      {
+        "src": "iindbrain-website-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "IINDBRAIN Personal product page hero"
+      },
+      {
+        "src": "iindbrain-website-3",
+        "w": 1440,
+        "h": 770,
+        "caption": "Three deployment options: UAE cloud, portable box, or a Mac mini with your own API key"
+      },
+      {
+        "src": "iindbrain-website-4",
+        "w": 1440,
+        "h": 1080,
+        "caption": "Privacy guarantees and a side-by-side comparison of the three modes"
+      }
+    ],
+    "url": "https://www.iindbrain.com"
+  },
+  {
+    "slug": "zeta42-robotics-academy",
+    "name": "ZETA42 Robotics Academy",
+    "line": "Robotics courses for Dobot arms, with lesson plans, class codes and student progress.",
+    "group": "AI platforms",
+    "sector": "Education",
+    "status": "Live",
+    "platforms": "Web, offline",
+    "languages": "English",
+    "about": "A learning platform for universities and schools that teach with Dobot robots: 15 courses and 395 written lessons, each with figures, a hands-on activity, a quiz and links to the manual pages it came from. It also runs offline from a folder, for labs without internet.",
+    "ai": [],
+    "features": [
+      "15 robot courses",
+      "395 lessons with activities and quizzes",
+      "Lesson plans for instructors",
+      "Class codes and due dates",
+      "Progress by student"
+    ],
+    "stack": [
+      "JavaScript",
+      "Static build",
+      "Node.js"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "zeta42-robotics-academy-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Academy home page"
+      }
+    ],
+    "url": "https://academy.zeta42.com"
+  },
+  {
+    "slug": "log-management",
+    "name": "Log Management",
+    "line": "Document control for construction projects: submittal and RFI logs, revisions, reviews and a contractor portal.",
+    "group": "Business apps",
+    "sector": "Construction",
+    "status": "In development",
+    "platforms": "Web, API",
+    "languages": "English",
+    "about": "Built for engineering consultants who supervise construction projects. Each project keeps a register of submittals, shop drawings, method statements, material samples and RFIs, each with revisions, a review status workflow, due dates, files and threaded comments. Correspondence and meetings are logged against the project, and contractors and other outside companies get their own portal showing only what has been shared with them.",
+    "ai": [],
+    "features": [
+      "Projects and disciplines",
+      "Document logs",
+      "Review workflow",
+      "Files and versions",
+      "Comments",
+      "Correspondence and meetings",
+      "Dashboard and exports",
+      "Stakeholders and portal"
+    ],
+    "stack": [
+      "React 19",
+      "Vite 7",
+      "TanStack Router",
+      "TanStack Query",
+      "Tailwind CSS 4",
+      "shadcn/ui",
+      "Recharts",
+      "NestJS 11",
+      "TypeORM",
+      "PostgreSQL"
+    ],
+    "notes": [
+      "External stakeholder portal with time-limited, permission-based project sharing",
+      "Background job queue on Redis/BullMQ for exports and email",
+      "Pluggable file storage: local disk, Amazon S3 or Cloudflare R2"
+    ],
+    "shots": [
+      {
+        "src": "log-management-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Document control dashboard: open, overdue and closed logs, status mix, logs by discipline and weekly activity"
+      },
+      {
+        "src": "log-management-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "Project overview with client, completion rate, overdue items, ball-in-court split and status breakdown"
+      },
+      {
+        "src": "log-management-3",
+        "w": 1440,
+        "h": 900,
+        "caption": "Project log register of submittals, shop drawings, method statements and samples with revision and review status"
+      },
+      {
+        "src": "log-management-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "Log record with revision history, review status, key dates, owner and assignee, plus documents, comments and access tabs"
+      }
+    ]
+  },
+  {
+    "slug": "dhib",
+    "name": "Dhib",
+    "line": "Bilingual site for robot dogs that inspect the Gulf's hottest industrial plants.",
+    "group": "Websites",
+    "sector": "Industrial robotics",
+    "status": "Live",
+    "platforms": "Web",
+    "languages": "English, Arabic",
+    "about": "Marketing site for Dhib, whose four-legged robots do inspection rounds at gas plants and substations. Buyers can read the full specification, see uses by site type and send an enquiry.",
+    "ai": [],
+    "features": [
+      "Product specification",
+      "Uses by site type",
+      "Integration and service pages",
+      "Enquiry forms"
+    ],
+    "stack": [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "next-intl",
+      "Vitest",
+      "Playwright"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "dhib-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Dhib home page"
+      }
+    ],
+    "url": "https://dhib.ae"
+  },
+  {
+    "slug": "sakan-property-management",
+    "name": "Sakan Property Management",
+    "line": "Multi-company platform for UAE property managers: units, rooms, leases, cheques, invoices and a ledger.",
+    "group": "Business apps",
+    "sector": "Real estate",
+    "status": "In development",
+    "platforms": "Web, API",
+    "languages": "English",
+    "about": "Sakan is a multi-tenant web platform for property management companies in the UAE. Each company manages its properties, units and rentable rooms, owners and renters, then runs tenancy agreements with payment schedules, post-dated cheques, receipts and invoices, and records the money in a double-entry ledger. A platform admin signs up companies, assigns subscription plans and can suspend accounts.",
+    "ai": [],
+    "features": [
+      "Properties, units and rooms",
+      "Owners and renters",
+      "Tenancy agreements",
+      "Payments and receipts",
+      "Post-dated cheques",
+      "Invoices",
+      "Accounting",
+      "Documents",
+      "Companies, plans and roles"
+    ],
+    "stack": [
+      "React 19",
+      "Vite 7",
+      "TanStack Router",
+      "Tailwind CSS 4",
+      "shadcn/ui",
+      "Zustand",
+      "NestJS 11",
+      "TypeORM",
+      "PostgreSQL",
+      "Stripe"
+    ],
+    "notes": [
+      "Multi-tenant: every record is scoped to its company, with a platform admin view across companies",
+      "Room-level renting alongside whole-unit leases",
+      "Agreements, receipts and invoices rendered to PDF on the server with headless Chrome"
+    ],
+    "shots": [
+      {
+        "src": "sakan-property-management-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Property portfolio with unit counts, occupancy and filters by emirate, type and status"
+      },
+      {
+        "src": "sakan-property-management-2",
+        "w": 1440,
+        "h": 900,
+        "caption": "Property page with its units, rent, occupancy and linked owner"
+      },
+      {
+        "src": "sakan-property-management-3",
+        "w": 1440,
+        "h": 900,
+        "caption": "Tenancy agreements with unit, renter, term, rent and payment frequency"
+      },
+      {
+        "src": "sakan-property-management-4",
+        "w": 1440,
+        "h": 900,
+        "caption": "Agreement record with unit, owner and renter details, financial terms and renew, PDF and terminate actions"
+      }
+    ]
+  },
+  {
+    "slug": "diesel-max",
+    "name": "Diesel Max",
+    "line": "Bilingual site for a UAE diesel supplier, with fuel and tank calculators.",
+    "group": "Websites",
+    "sector": "Fuel supply",
+    "status": "Live",
+    "platforms": "Web, WhatsApp",
+    "languages": "English, Arabic",
+    "about": "Website for a diesel delivery company in Ras Al Khaimah. Customers can see the four services, work out how much fuel a generator needs or how much a tank holds, and order by phone, WhatsApp or form.",
+    "ai": [],
+    "features": [
+      "Four service pages",
+      "Generator fuel calculator",
+      "Tank capacity calculator",
+      "Enquiry form",
+      "Arabic site"
+    ],
+    "stack": [
+      "Next.js 16",
+      "TypeScript",
+      "Resend"
+    ],
+    "notes": [],
+    "shots": [
+      {
+        "src": "diesel-max-1",
+        "w": 1440,
+        "h": 900,
+        "caption": "Diesel Max home page"
+      }
+    ],
+    "url": "https://dieselmax.ae"
+  },
+  {
+    "slug": "saopos",
+    "name": "SaoPOS",
+    "line": "Restaurant point of sale for India that keeps working without internet.",
+    "group": "Business apps",
+    "sector": "Restaurants",
+    "status": "In development",
+    "platforms": "Desktop, Web",
+    "languages": "English",
+    "about": "Each outlet runs its own small server, so orders and billing carry on when the connection drops. An HQ server covers the outlets together. The project is at an early stage.",
+    "ai": [],
+    "features": [
+      "Offline-first outlet server",
+      "Desktop app",
+      "Web screens",
+      "HQ server"
+    ],
+    "stack": [
+      "TypeScript",
+      "Node.js 24",
+      "Electron",
+      "Docker"
+    ],
+    "notes": [],
+    "shots": []
+  }
+]
